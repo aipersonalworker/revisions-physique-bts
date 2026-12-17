@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révisions physique appliquée BTS</title>
+<meta name="claude:search" content="Carte mentale animée pour réviser la physique appliquée en BTS électrotechnique : électricité, énergie, mécanique, chimie et capteurs, avec un atome en 3D, du courant qui circule dans les branches et un fond de circuit imprimé animé. Chaque chapitre a sa fiche, des cartes de formules à retourner, ses documents, un QCM avec XP, niveaux et séries, et parfois un labo interactif (loi d'Ohm, Fourier, Fresnel, montagnes russes, treuil, panneau solaire, Pt100). Un mode contrôle mélange les questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0d1222,#e8ecf8);--mute:light-dark(#4d5672,#a3acc8);--zone:light-dark(#eef2ff,#131a33);--line:light-dark(#c9d3f5,#2a3563);--cob:light-dark(#1240e0,#5b7dff);--ok:light-dark(#0f7a43,#4fd18b);--ko:light-dark(#c0262d,#ff6b70);--card:light-dark(#ffffff,#10152a)}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(900px 600px at 0% 0%,color-mix(in srgb,#1240e0 9%,transparent),transparent 70%),radial-gradient(800px 600px at 100% 100%,color-mix(in srgb,#ff6a1a 8%,transparent),transparent 70%),linear-gradient(color-mix(in srgb,var(--line) 32%,transparent) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,color-mix(in srgb,var(--line) 32%,transparent) 1px,transparent 1px) 0 0/32px 32px,var(--bg);background-attachment:fixed}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.legend,.lead2,.res,#vExam .lead{text-shadow:0 0 6px var(--bg),0 0 2px var(--bg)}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cob);outline-offset:2px}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.pri{background:var(--cob);border-color:var(--cob);color:#fff}
+.btn:hover{border-color:var(--cob)}
+[hidden]{display:none!important}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.95)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes flipin{from{opacity:0;transform:perspective(1000px) rotateY(-55deg) translateX(-40px)}}
+@keyframes flow{to{stroke-dashoffset:-32}}
+@keyframes spin{to{transform:rotateZ(360deg)}}
+@keyframes pulse{50%{transform:scale(1.15)}}
+@keyframes rise{to{opacity:0;transform:translateY(-46px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<style>
+#top{background:linear-gradient(120deg,#0b1a66,#1240e0);color:#fff;padding-block:14px;position:relative;overflow:hidden}
+#osc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#xp{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:10px;background:rgba(255,255,255,.14);font-size:14px}
+#xp b{font:700 15px "Space Grotesk",sans-serif;background:#ffd23f;color:#111;border-radius:7px;padding:3px 7px}
+#xp b.up{animation:pulse .5s 3}
+.xb{width:70px;height:8px;border-radius:8px;background:rgba(255,255,255,.25);overflow:hidden}
+.xb i{display:block;height:100%;background:#ffd23f;transition:width .6s}
+#top .wrap{position:relative;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+#top h1{font-size:clamp(22px,3vw,30px);margin-right:auto}
+#top h1 small{display:block;font:500 14px/1.3 Inter,sans-serif;opacity:.85;margin-top:4px}
+#top nav{display:flex;flex-wrap:wrap;gap:8px}
+#top .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+#top .btn[aria-current=true]{background:#fff;color:#1240e0;border-color:#fff}
+#top .btn.edit[aria-pressed=true]{background:#ffd23f;color:#111;border-color:#ffd23f}
+#q{min-height:44px;width:min(260px,100%);border-radius:10px;border:0;padding:0 14px;background:rgba(255,255,255,.16);color:#fff}
+#q::placeholder{color:rgba(255,255,255,.75)}
+#msg{background:var(--zone);border-bottom:1px solid var(--line);padding:10px max(4vw,16px);font-size:15px}
+</style>
+<header id="top" class="band">
+ <canvas id="osc" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <h1>Physique appliquée · BTS ET<small id="sub">Carte de révision : cours, TD, TP, devoirs et QCM</small></h1>
+  <input id="q" type="search" placeholder="Chercher une notion…" aria-label="Chercher une notion">
+  <nav>
+   <div id="xp" title="Gagne de l'XP en répondant juste aux QCM"><b id="lvl">Niv. 1</b><span class="xb"><i id="xpb"></i></span><span id="xpt">0 XP</span></div>
+   <button class="btn" id="nMap" aria-current="true">Carte</button>
+   <button class="btn" id="nExam">Contrôle</button>
+   <button class="btn edit" id="nEdit" aria-pressed="false" hidden>Modifier</button>
+  </nav>
+ </div>
+</header>
+<div id="msg" hidden></div>
+
+<style>
+#map{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0 clamp(28px,5vw,72px);align-items:center;padding-block:12px}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.side{display:flex;flex-direction:column;gap:22px;position:relative;z-index:1}
+.br{display:flex;align-items:center;gap:clamp(22px,4vw,56px)}
+#L .br{flex-direction:row-reverse}
+.pn{flex:none;width:150px;min-height:56px;border:0;border-radius:14px;color:#fff;font:600 16px/1.15 "Space Grotesk",sans-serif;padding:10px 12px;text-align:left}
+.lv{display:flex;flex-direction:column;gap:8px;flex:1}
+.lf{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;text-align:left;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;background:var(--card);padding:6px 10px;font-weight:600;font-size:15px;line-height:1.25;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(var(--tz,0px));transition:transform .18s,box-shadow .18s,opacity .3s;animation:pop .5s backwards;animation-delay:calc(var(--i,0)*45ms)}
+.lf:hover{border-color:var(--c);--tz:18px;box-shadow:0 14px 26px -12px var(--c)}
+.pn{transition:transform .2s;animation:pop .5s backwards}
+.pn:hover{transform:translateY(-3px) scale(1.04)}
+.lb{color:var(--c);font-weight:600}
+#wires .fl{stroke-dasharray:1 15;animation:flow 1.3s linear infinite}
+.atom{position:absolute;inset:4px;transform-style:preserve-3d;perspective:600px;pointer-events:none}
+.orb{position:absolute;inset:0;border-radius:50%;transform-style:preserve-3d}
+.orb i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--oc);opacity:.6;animation:spin var(--sp) linear infinite}
+.orb i::after{content:"";position:absolute;top:-6px;left:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:var(--oc);box-shadow:0 0 12px var(--oc)}
+#hub>b,#hub>span{position:relative;text-shadow:0 0 8px #0b1a66,0 0 3px #0b1a66}
+.lf .t{flex:1}
+.lf .m{display:block;font:400 13px/1.3 Inter,sans-serif;color:var(--mute);margin-top:2px}
+.sc{flex:none;font:600 13px/1 Inter,sans-serif;padding:6px 7px;border-radius:7px;background:var(--zone);color:var(--mute)}
+.sc.good{background:var(--ok);color:#fff}.sc.mid{background:#e0a21a;color:#111}.sc.bad{background:var(--ko);color:#fff}
+.lf.dim{opacity:.28}
+.lf.hit{box-shadow:0 0 0 3px var(--c)}
+#hub{position:relative;z-index:1;width:190px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a66ff,#0b1a66 75%);color:#fff;box-shadow:0 0 60px rgba(91,125,255,.45),inset 0 0 0 1px rgba(255,255,255,.15);display:grid;place-content:center;text-align:center;padding:18px}
+#hub b{font:700 30px/1 "Space Grotesk",sans-serif}
+#hub>span{font-size:14px;opacity:.85;line-height:1.35;margin-top:6px}
+#adds{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.legend{margin-top:18px;font-size:14px;color:var(--mute);text-align:center}
+@media(max-width:940px){
+ #map{grid-template-columns:minmax(0,1fr);gap:22px}
+ #wires{display:none}
+ #hub{width:auto;aspect-ratio:auto;border-radius:16px;order:-1;padding:16px}
+ .atom{display:none}
+ #L .br,.br{flex-direction:column;align-items:stretch;gap:10px}
+ .pn{width:100%}
+ .lv{padding-left:14px;border-left:3px solid var(--line);margin-left:12px}
+}
+</style>
+<main>
+<section id="vMap" class="band">
+ <div class="wrap">
+  <div id="map">
+   <svg id="wires" aria-hidden="true"></svg>
+   <div class="side" id="L"></div>
+   <div id="hub"><div class="atom" aria-hidden="true"><span class="orb" style="transform:rotateX(68deg);--oc:#5b7dff;--sp:5s"><i></i></span><span class="orb" style="transform:rotateY(60deg) rotateX(68deg);--oc:#ff8a3d;--sp:6.5s"><i></i></span><span class="orb" style="transform:rotateY(-60deg) rotateX(68deg);--oc:#b07cff;--sp:8s"><i></i></span></div><b>BTS ET</b><span id="hubTxt">Chargement des cours…</span></div>
+   <div class="side" id="R"></div>
+  </div>
+  <div id="adds" hidden><button class="btn" id="addP">+ Partie</button><button class="btn pri" id="addC">+ Chapitre</button></div>
+  <p class="legend">Clique sur un chapitre pour ouvrir sa fiche. La pastille indique ton meilleur score au QCM, enregistré dans ce navigateur.</p>
+ </div>
+</section>
+
+<style>
+#vChap .head{color:#fff;background:var(--pc)}
+#vChap .head .wrap{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end}
+#vChap h2{font-size:clamp(28px,4vw,44px);flex:1 1 420px}
+.crumb{display:block;font:500 15px/1.3 Inter,sans-serif;opacity:.9;margin-bottom:10px}
+.head .btn{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.5)}
+.head .btn.pri{background:#fff;color:var(--pc);border-color:#fff}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:22px}
+.tabs button{flex:none;min-height:46px;padding:0 16px;border:0;background:none;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--pc)}
+.res{font-size:17px;max-width:72ch;margin:0 0 20px}
+.pts{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
+.pts li{background:var(--zone);border-radius:10px;padding:12px 14px;border-left:4px solid var(--pc)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
+.fc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);text-align:left;width:100%}
+.fc .n{font-size:14px;color:var(--mute);font-weight:600}
+.fc .n{display:block}
+.fc .f{display:block;font:600 20px/1.3 "Space Grotesk",sans-serif;margin:6px 0 2px;overflow-wrap:anywhere}
+.fc .u{display:block;font-size:13px;color:var(--mute)}
+.pts li,.fc,.dl li{animation:pop .45s backwards;animation-delay:calc(var(--i,0)*50ms)}
+.fc{transition:transform .2s}.fc:hover{transform:translateY(-3px)}
+.flip{perspective:1000px;padding:0;border:0;background:none}
+.flip .in{display:grid;transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
+.flip.show .in{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);min-height:130px;display:flex;flex-direction:column;justify-content:center}
+.face.fr{background:var(--pc);color:#fff;text-align:center;align-items:center}
+.face.fr .n{color:#fff;font:600 19px/1.25 "Space Grotesk",sans-serif}
+.face.fr small{opacity:.8;margin-top:8px}
+.face.bk{transform:rotateY(180deg)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,290px);gap:18px;align-items:start}
+.lab canvas{width:100%;display:block;border-radius:14px;background:var(--zone);touch-action:none}
+.ctl{display:grid;gap:12px}
+.sl{display:grid;gap:4px;font-size:15px;font-weight:600}
+.sl span{display:flex;justify-content:space-between;gap:8px}
+.sl b{color:var(--pc)}
+.sl input{width:100%;accent-color:var(--pc);height:28px}
+.ro{display:grid;gap:8px}
+.ro div{background:var(--zone);border-radius:12px;padding:10px 12px}
+.ro small{display:block;color:var(--mute);font-size:13px}
+.ro b{font:700 24px/1.2 "Space Grotesk",sans-serif;color:var(--pc)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--pc);color:#fff;border-color:var(--pc)}
+.lead2{color:var(--mute);max-width:72ch;margin:0 0 14px}
+.defi{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.defi input{width:110px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
+.ctl .row{grid-template-columns:minmax(0,1fr) 5.5em;margin:0}.ctl .row .b{grid-column:1/-1;order:3}
+@media(max-width:760px){.lab{grid-template-columns:minmax(0,1fr)}}
+.tool{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;color:var(--mute);font-size:15px}
+.dgrp h3{font-size:18px;margin:18px 0 8px}
+.dl{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.dl li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--zone);overflow-wrap:anywhere}
+.tag{flex:none;font:600 12px/1 Inter,sans-serif;padding:6px 8px;border-radius:6px;background:var(--pc);color:#fff}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:30px;flex-wrap:wrap}
+.qedit{display:grid;gap:8px;margin-bottom:18px}
+.qedit div{display:flex;gap:8px;align-items:center;background:var(--zone);border-radius:10px;padding:8px 10px}
+.qedit span{flex:1;font-size:15px}
+.qedit button{min-height:40px}
+</style>
+<section id="vChap" hidden>
+ <div class="head band"><div class="wrap">
+  <h2><span class="crumb" id="cCrumb"></span><span id="cTitle"></span></h2>
+  <button class="btn" id="cBack">← Carte</button>
+  <button class="btn" id="cEdit" hidden>Modifier le chapitre</button>
+  <button class="btn" id="cDel" hidden>Supprimer</button>
+  <button class="btn pri" id="cQuiz">Faire le QCM</button>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <div class="tabs" role="tablist">
+   <button role="tab" data-t="fiche" aria-selected="true">Fiche</button>
+   <button role="tab" data-t="formules" aria-selected="false">Formules</button>
+   <button role="tab" data-t="docs" aria-selected="false">Documents</button>
+   <button role="tab" data-t="labo" aria-selected="false" id="tLab">Labo interactif</button>
+   <button role="tab" data-t="qcm" aria-selected="false">QCM</button>
+  </div>
+  <div id="cBody"></div>
+  <div class="pager"><button class="btn" id="cPrev"></button><button class="btn" id="cNext"></button></div>
+ </div></div>
+</section>
+
+<style>
+.quiz{max-width:780px}
+.card{animation:flipin .5s cubic-bezier(.2,.9,.3,1.2) backwards;transform-origin:left center}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.stk{font:700 14px "Space Grotesk",sans-serif;padding:6px 10px;border-radius:999px;background:var(--zone);color:var(--mute)}
+.stk.on{background:#ff6a1a;color:#fff;animation:pulse .6s}
+.ch button{transition:transform .15s,border-color .15s}
+.ch button:hover:not(:disabled){transform:translateX(6px)}
+.ch button.shk{animation:shake .4s}
+.ex{animation:pop .35s}
+.fly{position:fixed;z-index:40;font:700 20px "Space Grotesk",sans-serif;color:#ff6a1a;pointer-events:none;animation:rise 1s forwards}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35}
+.bar{height:8px;border-radius:8px;background:var(--zone);overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--pc,var(--cob))}
+.qn{font-size:14px;color:var(--mute);font-weight:600}
+.qq{font:600 clamp(20px,2.4vw,24px)/1.3 "Space Grotesk",sans-serif;margin:6px 0 16px}
+.ch{display:grid;gap:8px}
+.ch button{min-height:52px;text-align:left;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:16px}
+.ch button:hover:not(:disabled){border-color:var(--pc,var(--cob))}
+.ch button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.ch button.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 14%,var(--card))}
+.ch button:disabled{cursor:default}
+.ex{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--zone)}
+.ex b{display:block}
+.qa{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.score{font:700 clamp(44px,8vw,72px)/1 "Space Grotesk",sans-serif;color:var(--pc,var(--cob))}
+.errs{list-style:none;padding:0;display:grid;gap:8px}
+.errs li{padding:12px 14px;border-radius:10px;background:var(--zone);border-left:4px solid var(--ko)}
+.errs small{display:block;color:var(--mute);font-size:14px}
+.rows{display:grid;gap:8px;margin:14px 0}
+.row{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px}
+.row .b{height:12px;background:var(--zone);border-radius:6px;overflow:hidden}
+.row .b i{display:block;height:100%}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 3.5em}.row .b{grid-column:1/-1;order:3}}
+</style>
+
+<style>
+#vExam h2{font-size:clamp(28px,4vw,44px)}
+#vExam .lead{color:var(--mute);max-width:70ch}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin:18px 0}
+.pk{border:1px solid var(--line);border-radius:14px;padding:12px;border-top:6px solid var(--c)}
+.pk h3{font-size:17px;display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
+.pk h3 button{min-height:36px;font:600 13px Inter,sans-serif;border-radius:8px;border:1px solid var(--line);background:none;padding:0 10px}
+.chip{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:15px}
+.chip:hover{background:var(--zone)}
+.chip input{width:20px;height:20px;accent-color:var(--c)}
+.go{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.go select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
+</style>
+<section id="vExam" class="band" hidden>
+ <div class="wrap">
+  <h2>Mode contrôle</h2>
+  <p class="lead">Choisis les chapitres de ton prochain contrôle : les questions sont tirées au hasard et mélangées. À la fin, tu vois ton score par chapitre pour savoir quoi revoir.</p>
+  <div id="exPick">
+   <div class="pick" id="pick"></div>
+   <div class="go">
+    <button class="btn" id="exWeak">Mes chapitres faibles</button>
+    <button class="btn" id="exAll">Tout cocher</button>
+    <label for="exN">Nombre de questions</label>
+    <select id="exN"><option>10</option><option selected>20</option><option>30</option><option value="0">Toutes</option></select>
+    <button class="btn pri" id="exGo">Lancer le contrôle</button>
+   </div>
+  </div>
+  <div id="exRun" hidden></div>
+ </div>
+</section>
+</main>
+
+<style>
+#ov{position:fixed;inset:0;background:rgba(5,8,20,.55);display:grid;place-items:start center;overflow-y:auto;padding:24px 12px;z-index:20}
+#box{width:min(760px,100%);background:var(--bg);border-radius:16px;padding:20px;border:1px solid var(--line)}
+#box h2{font-size:26px;margin-bottom:12px}
+#box label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px}
+#box label small{font-weight:400;color:var(--mute)}
+#box input:not([type=radio]):not([type=color]),#box textarea,#box select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;font-size:16px}
+#box textarea{min-height:110px;resize:vertical}
+#box .opt{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+#box .opt input[type=radio]{width:22px;height:22px;flex:none;accent-color:var(--ok)}
+#box .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:30;max-width:calc(100% - 32px);font-size:15px}
+</style>
+<div id="ov" hidden><div id="box" role="dialog" aria-modal="true"></div></div>
+<div id="toast" hidden></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<span id="probe" hidden></span>
+
+<script type="application/json" id="seed">{"parties": {"a": {"couleur": "#1240e0", "ordre": 1, "titre": "Lois de l'électricité"}, "b": {"couleur": "#e0601a", "ordre": 2, "titre": "Énergie et puissance"}, "c": {"couleur": "#c0262d", "ordre": 3, "titre": "Mécanique"}, "d": {"couleur": "#7a3fc4", "ordre": 4, "titre": "Chimie et stockage"}, "e": {"couleur": "#0b7f99", "ordre": 5, "titre": "Mesures et capteurs"}}, "chapitres": {"a1": {"docs": [{"n": "Résumé.pdf (grandeurs électriques)", "t": "Cours", "u": ""}, {"n": "Courant et tensions électriques exercice 2026.pdf", "t": "TD", "u": ""}, {"n": "travail sur la vidéo deux gouttes de culture électricité.pdf", "t": "Doc", "u": ""}, {"n": "Histoire de l'électro – Étudiants.pdf", "t": "Doc", "u": ""}, {"n": "0.TP MONTAGE.pdf", "t": "TP", "u": ""}, {"n": "Fiche pratique.pdf (l'oscilloscope)", "t": "Doc", "u": ""}], "formules": [["Quantité d'électricité", "Q = I · t", "Q en C, I en A, t en s"], ["Lecture d'une tension à l'oscilloscope", "U = nombre de divisions × sensibilité", "V/div"], ["Lecture d'une durée à l'oscilloscope", "T = nombre de divisions × base de temps", "s/div"], ["Charge élémentaire", "e = 1,6×10⁻¹⁹ C", ""]], "ordre": 1, "partie": "a", "points": ["Intensité I en ampères (A) : ampèremètre branché en série (bornes A ou mA et COM).", "Tension U en volts (V) : voltmètre branché en dérivation entre les deux points (bornes V et COM).", "Convention récepteur : flèches de U et de I en sens opposés. Convention générateur : même sens.", "Multimètre en DC : valeur moyenne. En AC (TRMS) : valeur efficace.", "Oscilloscope : sensibilité verticale en V/div, base de temps en s/div.", "Charge élémentaire e = 1,6×10⁻¹⁹ C. Un cation a perdu des électrons, un anion en a gagné."], "qcm": [{"b": 0, "c": ["En série, dans le circuit", "En dérivation, aux bornes du dipôle", "Entre la phase et la terre", "Toujours aux bornes du générateur"], "e": "L'ampèremètre doit être traversé par le courant qu'il mesure : on ouvre le circuit et on l'insère en série.", "q": "Comment branche-t-on un ampèremètre ?"}, {"b": 0, "c": ["En dérivation : A sur la borne V, B sur COM", "En série avec le dipôle", "Entre A et la terre", "A sur la borne A, B sur COM"], "e": "Le voltmètre mesure une différence de potentiel : il se branche en parallèle entre les deux points.", "q": "Comment branche-t-on un voltmètre pour mesurer U_AB ?"}, {"b": 0, "c": ["L'opposé du sens de déplacement des électrons", "Le sens de déplacement des électrons", "Toujours du pôle − vers le pôle + à l'extérieur du générateur", "Le sens de déplacement des neutrons"], "e": "Hors du générateur, le courant conventionnel va du + vers le −, à l'opposé des électrons.", "q": "Le sens conventionnel du courant est :"}, {"b": 0, "c": ["7 V", "3,5 V", "5,5 V", "1,75 V"], "e": "U = 3,5 div × 2 V/div = 7 V.", "q": "Oscilloscope réglé sur 2 V/div : le signal monte à 3,5 divisions. Sa valeur maximale vaut :"}, {"b": 0, "c": ["50 Hz", "20 Hz", "200 Hz", "5 Hz"], "e": "T = 4 × 5 ms = 20 ms, donc f = 1/T = 50 Hz.", "q": "Base de temps 5 ms/div, une période occupe 4 divisions. La fréquence vaut :"}, {"b": 0, "c": ["Un cation", "Un anion", "Un isotope", "Un neutron"], "e": "Il porte alors une charge positive : c'est un cation (ex : Na → Na⁺ + e⁻).", "q": "Un atome qui perd un électron devient :"}, {"b": 0, "c": ["DC", "AC", "Ω", "Diode"], "e": "La position DC donne la valeur moyenne ; la position AC (TRMS) donne la valeur efficace.", "q": "Pour lire la valeur moyenne d'une tension au multimètre, on se place en position :"}], "resume": "Le courant électrique est un déplacement d'ensemble d'électrons ; son sens conventionnel est l'opposé de celui des électrons. La tension est une différence de potentiel créée par un générateur. On mesure une intensité avec un ampèremètre en série, une tension avec un voltmètre en dérivation, et on visualise une tension au cours du temps avec l'oscilloscope.", "titre": "Tensions, courants et appareils de mesure"}, "a2": {"docs": [{"n": "lois générales électricité 2020 vers 1.pdf", "t": "Cours", "u": ""}, {"n": "Loi fondamentales.pdf (devoir)", "t": "DM", "u": ""}, {"n": "ipm1 tp jeu des résistors.pdf", "t": "TP", "u": ""}, {"n": "4.1TP n°7 mcc actif.pdf (dipôle actif)", "t": "TP", "u": ""}, {"n": "TP N°2 tension puissance (Prof).pdf", "t": "TP", "u": ""}], "formules": [["Loi d'Ohm", "U = R · I", "U en V, R en Ω, I en A"], ["Résistance d'un conducteur", "R = ρ · L / S", "ρ en Ω·m, L en m, S en m²"], ["Résistivité et température", "ρ = ρ₀ (1 + α·θ)", "θ en °C"], ["Association en série", "Req = R₁ + R₂ + …", "Ω"], ["Association en dérivation", "1/Req = 1/R₁ + 1/R₂ + …", "Ω"], ["Pont diviseur", "U₂ = U · R₂ / (R₁ + R₂)", "à vide"], ["Générateur réel", "U = E − r · I", "V"], ["Récepteur actif", "U = E' + r' · I", "V"]], "ordre": 2, "partie": "a", "points": ["Loi des nœuds : la somme des courants qui arrivent à un nœud est égale à la somme des courants qui en partent.", "Loi des mailles : la somme algébrique des tensions le long d'une maille fermée est nulle.", "En série, les résistances s'additionnent. En dérivation, ce sont les inverses (deux résistances : R₁R₂/(R₁+R₂)).", "Résistance d'un fil : R = ρ·L/S. Pour un métal, la résistivité augmente avec la température.", "Pont diviseur (à vide) : U₂ = U·R₂/(R₁+R₂).", "Générateur réel (pile) : U = E − r·I, caractéristique en droite décroissante.", "Récepteur actif (moteur à courant continu) : U = E' + r'·I."], "qcm": [{"b": 0, "c": ["12 V", "1200 V", "1,2 V", "0,12 V"], "e": "U = R·I = 120 × 0,1 = 12 V.", "q": "R = 120 Ω est traversée par I = 0,1 A. La tension à ses bornes vaut :"}, {"b": 0, "c": ["50 Ω", "200 Ω", "100 Ω", "25 Ω"], "e": "Req = R₁R₂/(R₁+R₂) = 10 000/200 = 50 Ω.", "q": "Deux résistances de 100 Ω en dérivation équivalent à :"}, {"b": 0, "c": ["Double", "Est divisée par deux", "Ne change pas", "Est multipliée par quatre"], "e": "R = ρL/S est proportionnelle à la longueur.", "q": "On double la longueur d'un fil (même section, même matériau). Sa résistance :"}, {"b": 0, "c": ["La somme algébrique des tensions d'une maille fermée est nulle", "La somme des courants entrants égale celle des sortants", "U = R·I", "P = U·I"], "e": "C'est la loi des tensions de Kirchhoff ; celle des courants est la loi des nœuds.", "q": "La loi des mailles dit que :"}, {"b": 0, "c": ["8 V", "10 V", "9 V", "7 V"], "e": "U = E − r·I = 9 − 2 × 0,5 = 8 V.", "q": "Une pile E = 9 V, r = 2 Ω débite 0,5 A. La tension à ses bornes vaut :"}, {"b": 0, "c": ["Une droite décroissante", "Une droite croissante passant par l'origine", "Une droite horizontale", "Une parabole"], "e": "U = E − r·I : ordonnée à l'origine E, pente −r.", "q": "La caractéristique U = f(I) d'une pile réelle est :"}, {"b": 0, "c": ["5 A", "1 A", "6 A", "0 A"], "e": "Loi des nœuds : I₃ = I₁ + I₂ = 5 A.", "q": "Un nœud reçoit I₁ = 2 A et I₂ = 3 A ; un seul courant I₃ en sort. I₃ vaut :"}, {"b": 0, "c": ["Augmente", "Diminue", "Reste constante", "S'annule"], "e": "ρ = ρ₀(1 + α·θ) avec α > 0 pour les métaux.", "q": "Quand la température augmente, la résistivité du cuivre :"}], "resume": "En continu, un conducteur ohmique suit la loi d'Ohm U = R·I. Sa résistance dépend du matériau (résistivité ρ), de la longueur et de la section du fil. Les lois des nœuds et des mailles permettent de calculer tous les courants et tensions d'un circuit. Un générateur réel se modélise par une f.é.m. E en série avec une résistance interne r ; un moteur à courant continu, en récepteur, par E' et r'.", "titre": "Lois générales en courant continu"}, "a3": {"docs": [{"n": "1.CIRCUIT EN REGIME PERIODIQUE 2022 étudiant.pdf", "t": "Cours", "u": ""}, {"n": "TDpériodique.pdf", "t": "TD", "u": ""}, {"n": "TDpériodiquecor.pdf (corrigé)", "t": "TD", "u": ""}, {"n": "Le signal et son analyse exo simple.pdf", "t": "TD", "u": ""}], "formules": [["Fréquence", "f = 1 / T", "f en Hz, T en s"], ["Valeur moyenne", "⟨u⟩ = aire algébrique sur une période / T", "V"], ["Valeur efficace", "U = √⟨u²⟩", "V"], ["Composantes", "U² = ⟨u⟩² + Ua²", "V"], ["Facteur de crête", "Fc = Û / U", "sans unité"], ["Sinusoïde", "U = Û / √2", ""], ["Durée de charge", "t = Q / I moyen", "Q en A·h, I en A, t en h"]], "ordre": 3, "partie": "a", "points": ["Fréquence f = 1/T en hertz (Hz), T en secondes.", "Valeur crête Ĝ : valeur maximale. Crête à crête : Gcc = Gmax − Gmin.", "Valeur moyenne : aire algébrique sur une période divisée par T. Un signal alternatif a une valeur moyenne nulle.", "La valeur moyenne d'un courant sert à calculer une durée de charge de batterie : t = Q / I moyen.", "Valeur efficace (RMS) : racine carrée de la moyenne du carré ; multimètre TRMS en AC+DC.", "Un signal = composante continue + composante alternative : G² = ⟨g⟩² + Ga².", "Facteur de crête Fc = Ĝ / G ; pour une sinusoïde Fc = √2 ≈ 1,41."], "qcm": [{"b": 0, "c": ["250 Hz", "4 Hz", "25 Hz", "2,5 kHz"], "e": "f = 1/T = 1/0,004 = 250 Hz.", "q": "Un signal a une période T = 4 ms. Sa fréquence vaut :"}, {"b": 0, "c": ["10 V", "25 V", "50 V", "0 V"], "e": "⟨u⟩ = (100×4 − 50×6)/10 = 100/10 = 10 V.", "q": "u vaut +100 V pendant 4 ms puis −50 V pendant 6 ms (T = 10 ms). ⟨u⟩ vaut :"}, {"b": 0, "c": ["Sa valeur moyenne est nulle", "Sa valeur maximale est positive", "Il est sinusoïdal", "Sa fréquence est 50 Hz"], "e": "Alternatif = périodique à valeur moyenne nulle (il n'est pas forcément sinusoïdal).", "q": "Un signal est dit alternatif si :"}, {"b": 0, "c": ["Environ 7,3 h", "0,66 h", "2,2 h", "73 h"], "e": "t = Q/I = 2,2 Ah / 0,3 A ≈ 7,3 h.", "q": "Une batterie de 2200 mAh est chargée sous un courant moyen de 0,3 A. Durée de charge :"}, {"b": 0, "c": ["325 V", "230 V", "163 V", "460 V"], "e": "Û = U√2 = 230 × 1,414 ≈ 325 V.", "q": "Une sinusoïde de valeur efficace 230 V a une valeur maximale d'environ :"}, {"b": 0, "c": ["50 V", "70 V", "10 V", "35 V"], "e": "U = √(30² + 40²) = √2500 = 50 V.", "q": "⟨u⟩ = 30 V et la composante alternative a pour valeur efficace 40 V. U vaut :"}, {"b": 0, "c": ["Un multimètre TRMS en AC+DC", "Un multimètre en position DC", "Un ohmmètre", "Un multimètre non TRMS en AC"], "e": "Seul un appareil TRMS (efficace vrai) mesure correctement les signaux non sinusoïdaux.", "q": "Pour mesurer la valeur efficace vraie d'un signal quelconque, on utilise :"}, {"b": 0, "c": ["√2 ≈ 1,41", "1", "2", "3"], "e": "Fc = Û/U = √2 pour une sinusoïde ; il dépasse 3 pour une charge informatique.", "q": "Le facteur de crête d'une sinusoïde vaut :"}, {"b": 0, "c": ["Le même effet Joule dans le même temps", "La même quantité d'électricité", "La même tension crête", "La même fréquence"], "e": "La valeur moyenne, elle, correspond à la même quantité d'électricité.", "q": "La valeur efficace d'un courant est celle du courant continu qui produirait :"}], "resume": "Un signal périodique se reproduit identique à lui-même au bout d'une période T. On le caractérise par sa fréquence f = 1/T, sa valeur crête, sa valeur moyenne (mesurée en DC) et sa valeur efficace (mesurée en AC TRMS). La valeur efficace est celle du courant continu qui produirait le même effet Joule dans le même temps.", "titre": "Régime périodique : analyse temporelle"}, "a4": {"docs": [{"n": "2.CIRCUIT EN REGIME PERIODIQUE ASPECT FREQUENTIEL ETUDIANT 2020.pdf", "t": "Cours", "u": ""}, {"n": "analyse spectrale d'un signal.pdf", "t": "TP", "u": ""}, {"n": "Exercice sur les harmoniques 2023 - élève.pdf", "t": "TD", "u": ""}, {"n": "mesure et energie.pdf (variateur ATV58 et MAS)", "t": "TD", "u": ""}], "formules": [["Fréquence de l'harmonique n", "fn = n · f", "Hz"], ["Valeur efficace globale", "I = √(I₀² + I₁² + I₂² + …)", "A"], ["Taux de distorsion harmonique", "TDH = √(I₂² + I₃² + …) / I₁", "en %"], ["Carré symétrique d'amplitude E", "Ûn = 4E / (nπ), n impair", "V"], ["Facteur de puissance", "fp = P / S", "sans unité"], ["Facteur de crête", "Fc = Imax / I", "sans unité"]], "ordre": 4, "partie": "a", "points": ["Harmonique de rang 1 = fondamental (fréquence f) ; harmonique de rang n : fréquence n·f.", "Un carré symétrique ne contient que des harmoniques impairs, d'amplitude Ûn = 4E/(nπ).", "Valeur efficace globale : I² = I₀² + I₁² + I₂² + …", "TDH = √(I₂² + I₃² + …) / I₁. Proche de 0 : quasi sinusoïdal.", "Les harmoniques de rang multiple de 3 s'additionnent dans le neutre : on double sa section.", "Conséquences : pertes Joule, déclenchements intempestifs, vieillissement des condensateurs, facteur de puissance dégradé.", "Remèdes : filtrage passif (circuits LC « pièges ») ou actif (onduleur de compensation).", "Mesure : fonction FFT de l'oscilloscope ou analyseur de réseau.", "Réseau : 50 Hz ± 1 %, 230 V ± 10 %, TDH de tension en BT inférieur à 8 %."], "qcm": [{"b": 0, "c": ["50 Hz", "0 Hz", "100 Hz", "150 Hz"], "e": "Le fondamental (rang 1) a la fréquence du signal.", "q": "Le fondamental d'un signal de 50 Hz a pour fréquence :"}, {"b": 0, "c": ["250 Hz", "10 Hz", "55 Hz", "500 Hz"], "e": "f₅ = 5 × 50 = 250 Hz.", "q": "L'harmonique de rang 5 d'un signal à 50 Hz a pour fréquence :"}, {"b": 0, "c": ["Uniquement des harmoniques impairs", "Uniquement des harmoniques pairs", "Tous les harmoniques", "Aucun harmonique"], "e": "Les harmoniques pairs sont nuls pour un carré symétrique.", "q": "Un signal carré symétrique (valeur moyenne nulle) contient :"}, {"b": 0, "c": ["5,1 V", "4 V", "1,7 V", "12,6 V"], "e": "Û₁ = 4 × 4/π ≈ 5,09 V : plus grande que E !", "q": "Carré ±4 V : l'amplitude du fondamental (4E/π) vaut environ :"}, {"b": 0, "c": ["Quasi sinusoïdal", "Très chargé en harmoniques", "Continu", "Carré"], "e": "TDH = 0 pour une sinusoïde pure.", "q": "Un TDH proche de 0 signifie que le signal est :"}, {"b": 0, "c": ["53 %", "13 %", "88 %", "4 %"], "e": "√(34² − 30²) = 16 A, puis 16/30 ≈ 0,53.", "q": "I₁ = 30 A et I = 34 A (pas de composante continue). Le TDH vaut environ :"}, {"b": 0, "c": ["Ceux de rang multiple de 3", "Ceux de rang pair", "Ceux de rang 5 et 7", "Aucun"], "e": "Les rangs 3, 9, 15… sont en phase sur les trois phases et s'ajoutent dans le neutre.", "q": "Dans le neutre d'un réseau triphasé, quels harmoniques s'additionnent ?"}, {"b": 0, "c": ["Circuits LC en parallèle sur la charge polluante", "Une résistance en série", "Un onduleur", "Un fusible"], "e": "Les circuits LC accordés piègent les harmoniques ; le filtre actif utilise un onduleur.", "q": "Un filtre passif anti-harmoniques est constitué de :"}, {"b": 0, "c": ["L'oscilloscope en mode FFT", "Un ohmmètre", "Un wattmètre analogique", "Une pince ampèremétrique DC"], "e": "FFT = transformée de Fourier rapide.", "q": "Au lycée, on relève un spectre avec :"}], "resume": "D'après le théorème de Fourier, tout signal périodique de fréquence f est la somme de sa valeur moyenne et de sinusoïdes de fréquences f, 2f, 3f… appelées harmoniques. Le spectre d'amplitude représente ces raies. Le taux de distorsion harmonique (TDH) mesure la pollution d'un signal. Les charges non linéaires (variateurs, ordinateurs, chargeurs, éclairage basse consommation) polluent le réseau.", "titre": "Analyse fréquentielle et harmoniques"}, "a5": {"docs": [{"n": "régime sinusoidal étudiant 2024.pdf", "t": "Cours", "u": ""}, {"n": "exercices sinusoïdal 2024.pdf", "t": "TD", "u": ""}, {"n": "dipôles en sinusoidal2024.pdf", "t": "TP", "u": ""}, {"n": "exercice RL + C.pdf (réduction du courant)", "t": "TD", "u": ""}, {"n": "TP Transfo chargeur2023.pdf (chargeur de batterie)", "t": "TP", "u": ""}], "formules": [["Expression temporelle", "u(t) = U√2 · cos(ωt + φ)", ""], ["Pulsation", "ω = 2π f", "rad/s"], ["Impédance", "Z = U / I", "Ω"], ["Bobine", "ZL = L ω ; φ = +90°", "Ω"], ["Condensateur", "ZC = 1 / (C ω) ; φ = −90°", "Ω"], ["RL série", "Z = √(R² + (Lω)²) ; tan φ = Lω / R", "Ω"], ["Puissance active", "P = U · I · cos φ", "W"], ["Puissance réactive", "Q = U · I · sin φ", "var"], ["Puissance apparente", "S = U · I ; S² = P² + Q²", "VA"], ["Relèvement du cos φ", "C = P (tan φ − tan φ') / (U² ω)", "F"]], "ordre": 5, "partie": "a", "points": ["Û = U√2 ; ω = 2πf en rad/s ; T = 1/f.", "Vecteur de Fresnel : longueur = valeur efficace, angle = phase initiale. Une somme de tensions est une somme de vecteurs.", "Impédance complexe Z = [Z ; φ] = R + jX, avec Z = U/I et φ = φu − φi.", "φ > 0 : courant en retard (circuit inductif). φ \u003c 0 : courant en avance (circuit capacitif).", "Résistance : Z = R, φ = 0. Bobine : Z = Lω, φ = +90°. Condensateur : Z = 1/(Cω), φ = −90°.", "Série : les impédances complexes s'additionnent. RL série : Z = √(R² + (Lω)²), tan φ = Lω/R.", "P = U·I·cos φ (W), Q = U·I·sin φ (var), S = U·I (VA), S² = P² + Q².", "Un condensateur en parallèle sur une charge inductive relève le facteur de puissance et réduit le courant en ligne."], "qcm": [{"b": 0, "c": ["240 V", "340 V", "481 V", "170 V"], "e": "U = Û/√2 = 340/1,414 ≈ 240 V.", "q": "u(t) = 340·cos(314t − π/4). Sa valeur efficace vaut environ :"}, {"b": 0, "c": ["50 Hz", "314 Hz", "100 Hz", "60 Hz"], "e": "f = ω/(2π) = 314/6,28 = 50 Hz.", "q": "ω = 314 rad/s correspond à une fréquence d'environ :"}, {"b": 0, "c": ["En retard de 90° sur la tension", "En avance de 90° sur la tension", "En phase avec la tension", "En opposition de phase"], "e": "φ = +π/2 : la bobine s'oppose aux variations brusques du courant.", "q": "Dans une bobine parfaite, le courant est :"}, {"b": 0, "c": ["Environ 500 Ω", "2 kΩ", "0,002 Ω", "50 Ω"], "e": "ZC = 1/(Cω) = 1/(6,367×10⁻⁶ × 314) ≈ 500 Ω.", "q": "Impédance d'un condensateur de 6,367 µF à 50 Hz :"}, {"b": 0, "c": ["Inductif (courant en retard)", "Capacitif (courant en avance)", "Purement résistif", "Un court-circuit"], "e": "La réactance X = +200 Ω est positive : comportement inductif.", "q": "Z = 50 + j200 Ω. Ce dipôle est :"}, {"b": 0, "c": ["50 Ω", "70 Ω", "10 Ω", "1200 Ω"], "e": "Z = √(30² + 40²) = 50 Ω (on n'additionne pas les modules !).", "q": "RL série avec R = 30 Ω et Lω = 40 Ω. L'impédance vaut :"}, {"b": 0, "c": ["1840 W", "2300 W", "1380 W", "2875 W"], "e": "P = U·I·cos φ = 230 × 10 × 0,8 = 1840 W.", "q": "U = 230 V, I = 10 A, cos φ = 0,8. La puissance active vaut :"}, {"b": 0, "c": ["1380 var", "1840 var", "2300 var", "920 var"], "e": "sin φ = 0,6, donc Q = 2300 × 0,6 = 1380 var.", "q": "Même charge : la puissance réactive vaut :"}, {"b": 0, "c": ["Un condensateur en parallèle", "Une bobine en série", "Une résistance en parallèle", "Rien : c'est impossible"], "e": "Le condensateur fournit la puissance réactive : Q et S baissent, donc I aussi.", "q": "Pour réduire le courant absorbé par une installation inductive, on ajoute :"}, {"b": 0, "c": ["Le voltampère (VA)", "Le watt (W)", "Le var", "Le joule"], "e": "W pour P, var pour Q, VA pour S.", "q": "L'unité de la puissance apparente S est :"}], "resume": "Une grandeur sinusoïdale s'écrit u(t) = U√2·cos(ωt + φu) avec ω = 2πf. On la représente par un vecteur de Fresnel (longueur = valeur efficace) ou par un nombre complexe. Un dipôle est caractérisé par son impédance Z = U/I et par le déphasage φ du courant par rapport à la tension. Les puissances active, réactive et apparente découlent de U, I et φ.", "titre": "Régime sinusoïdal"}, "b1": {"docs": [{"n": "ENERGIE cours étudiants 2024.pdf", "t": "Cours", "u": ""}, {"n": "Article du site d'autoécole ornicar.pdf", "t": "Doc", "u": ""}, {"n": "1.Energie - Copie.pdf (TD 1)", "t": "TD", "u": ""}, {"n": "TD1énergieMéca2024Eleve.pdf", "t": "TD", "u": ""}, {"n": "TD3energieeleve.pdf", "t": "TD", "u": ""}, {"n": "3.DM TD.pdf (énergie cinétique)", "t": "DM", "u": ""}, {"n": "TPEmécanique.pdf", "t": "TP", "u": ""}, {"n": "TPEmécaniqueprof 2026.pdf (version prof)", "t": "TP", "u": ""}], "formules": [["Énergie cinétique (translation)", "Ec = ½ · m · v²", "J, kg, m/s"], ["Énergie cinétique (rotation)", "Ec = ½ · J · Ω²", "J, kg·m², rad/s"], ["Conversion de vitesse de rotation", "Ω = 2π n / 60", "n en tr/min"], ["Énergie potentielle de pesanteur", "Ep = m · g · h", "J, kg, N/kg, m"], ["Énergie d'un ressort", "Ep = ½ · k · x²", "k en N/m, x en m"], ["Énergie mécanique", "Em = Ec + Ep", "J"], ["Théorème de l'énergie cinétique", "ΔEc = Σ W(forces extérieures)", "J"], ["Conversion", "1 kWh = 3,6 MJ", ""]], "ordre": 1, "partie": "b", "points": ["1 kWh = 3,6×10⁶ J ; 1 tep = 11 600 kWh.", "Énergie cinétique de translation : Ec = ½·m·v² (v en m/s : diviser les km/h par 3,6).", "Énergie cinétique de rotation : Ec = ½·J·Ω², avec Ω = 2πn/60 (n en tr/min).", "Énergie potentielle de pesanteur : Ep = m·g·h. Énergie élastique d'un ressort : Ep = ½·k·x².", "Em = Ec + Ep reste constante sans frottement.", "Théorème de l'énergie cinétique : ΔEc = somme des travaux des forces extérieures.", "Si la vitesse double, l'énergie cinétique (et la distance de freinage) est multipliée par 4."], "qcm": [{"b": 0, "c": ["121 kJ", "1,56 MJ", "31 kJ", "15,6 kJ"], "e": "v = 50/3,6 = 13,9 m/s ; Ec = ½ × 1250 × 13,9² ≈ 121 kJ.", "q": "Une voiture de 1250 kg roule à 50 km/h. Son énergie cinétique vaut environ :"}, {"b": 0, "c": ["Multipliée par 4", "Multipliée par 2", "Inchangée", "Divisée par 2"], "e": "Ec dépend de v² : (2v)² = 4v².", "q": "Si la vitesse double, l'énergie cinétique est :"}, {"b": 0, "c": ["3500 J", "350 J", "35 kJ", "700 J"], "e": "Ep = m·g·h = 50 × 10 × 7 = 3500 J.", "q": "Une kitesurfeuse de 50 kg s'élève de 7 m (g = 10 N/kg). Ep ="}, {"b": 0, "c": ["0,5 J", "2,5 J", "5 J", "0,25 J"], "e": "Ep = ½ × 25 × 0,2² = 0,5 J.", "q": "Ressort k = 25 N/m étiré de 0,2 m. Ep ="}, {"b": 0, "c": ["40 J", "20 J", "10 J", "5 J"], "e": "Ep dépend de x² : × 4.", "q": "Un ressort stocke 10 J pour un étirement x. Pour un étirement 2x, il stocke :"}, {"b": 0, "c": ["3,6 MJ", "1000 J", "3600 J", "36 kJ"], "e": "1 kWh = 1000 W × 3600 s = 3,6×10⁶ J.", "q": "1 kWh vaut :"}, {"b": 0, "c": ["Diminue (l'énergie perdue part en chaleur)", "Augmente", "Reste constante", "Devient négative"], "e": "Les frottements transforment une partie de l'énergie en énergie thermique.", "q": "En présence de frottements, l'énergie mécanique :"}, {"b": 0, "c": ["157 rad/s", "25 rad/s", "1500 rad/s", "9425 rad/s"], "e": "Ω = 2π × 1500/60 ≈ 157 rad/s.", "q": "Un moteur tourne à 1500 tr/min. Sa vitesse angulaire vaut environ :"}, {"b": 0, "c": ["L'énergie cinétique du vent en énergie électrique", "L'énergie thermique en énergie chimique", "L'énergie électrique en énergie mécanique", "L'énergie chimique en énergie électrique"], "e": "Vent → rotor (mécanique) → génératrice (électrique).", "q": "Une éolienne transforme principalement :"}], "resume": "L'énergie est tout ce qui peut se transformer en travail ou en une autre forme d'énergie ; elle se mesure en joules. Elle ne se crée pas : elle se transforme. L'énergie mécanique est la somme de l'énergie cinétique et de l'énergie potentielle. Sans frottement elle se conserve ; avec frottements elle diminue et l'énergie perdue part en chaleur.", "titre": "Formes d'énergie et conservation"}, "b2": {"docs": [{"n": "2.Exercices 2 - Energie.pdf", "t": "TD", "u": ""}, {"n": "2.Exercices 2 - Energieeleve.pdf", "t": "TD", "u": ""}, {"n": "TP Loi de joule BTS.pdf", "t": "TP", "u": ""}, {"n": "Radiateur à inertie sèche.pdf", "t": "TP", "u": ""}], "formules": [["Kelvin et Celsius", "T = θ + 273,15", "K, °C"], ["Énergie thermique", "Q = m · c · Δθ", "J, kg, J·kg⁻¹·°C⁻¹, °C"], ["Masse d'un liquide", "m = ρ · V", "kg, kg/L, L"], ["Durée de chauffage", "t = Q / P", "s, J, W"], ["Loi de Joule", "W = R · I² · t", "J"], ["Puissance Joule", "P = R · I² = U² / R", "W"]], "ordre": 2, "partie": "b", "points": ["T (K) = θ (°C) + 273,15 ; un écart de 1 °C vaut un écart de 1 K.", "Capacité thermique massique de l'eau : c = 4180 J·kg⁻¹·°C⁻¹ (4,18 J pour 1 g et 1 °C).", "1 L d'eau ≈ 1 kg ; pour un autre liquide, m = ρ·V.", "Q > 0 : le corps reçoit de la chaleur. Q \u003c 0 : il en cède.", "Durée de l'opération (sans pertes) : t = Q / P.", "Loi de Joule : W = R·I²·t, vérifiée au calorimètre en TP.", "Radiateur à inertie : un matériau à forte capacité thermique stocke la chaleur et la restitue lentement."], "qcm": [{"b": 0, "c": ["303 K", "243 K", "30 K", "573 K"], "e": "T = 30 + 273 = 303 K.", "q": "30 °C en kelvins :"}, {"b": 0, "c": ["177 °C", "723 °C", "450 °C", "−177 °C"], "e": "θ = 450 − 273 = 177 °C.", "q": "450 K en degrés Celsius :"}, {"b": 0, "c": ["Environ 878 kJ", "1,13 MJ", "251 kJ", "12,5 kJ"], "e": "Q = 3 × 4180 × 70 = 877 800 J.", "q": "Énergie pour chauffer 3 L d'eau de 20 à 90 °C (c = 4180) :"}, {"b": 0, "c": ["2 min 56 s", "29 min", "17,5 s", "4 h"], "e": "t = 877 800 / 5000 ≈ 176 s.", "q": "Avec une plaque de 5 kW (sans pertes), cela prend environ :"}, {"b": 0, "c": ["31,5 kJ", "35 kJ", "63 kJ", "3,15 kJ"], "e": "m = 0,45 kg ; Q = 0,45 × 2000 × 35 = 31 500 J.", "q": "500 mL d'huile (ρ = 0,9 kg/L, c = 2000) chauffés de 15 à 50 °C :"}, {"b": 0, "c": ["Négative : le lait cède de la chaleur", "Positive", "Nulle", "Impossible à calculer sans la pression"], "e": "Δθ = 37 − 70 \u003c 0, donc Q \u003c 0.", "q": "On refroidit du lait de 70 à 37 °C. L'énergie Q du lait est :"}, {"b": 0, "c": ["2400 J", "1200 J", "120 J", "24 kJ"], "e": "W = R·I²·t = 10 × 4 × 60 = 2400 J.", "q": "Une résistance de 10 Ω traversée par 2 A pendant 60 s dégage :"}, {"b": 0, "c": ["Il stocke la chaleur et la restitue lentement", "Son rendement dépasse 100 %", "Il ne consomme pas d'électricité", "Il refroidit l'été"], "e": "Sa masse (fonte, céramique) lisse la température.", "q": "Un radiateur à inertie est intéressant parce que :"}], "resume": "Chauffer ou refroidir un corps demande une énergie thermique Q = m·c·Δθ. La température se mesure en degrés Celsius ou en kelvins (T = θ + 273,15). La puissance de l'appareil fixe la durée de l'opération : t = Q/P. En électricité, l'effet Joule transforme en chaleur toute l'énergie reçue par une résistance.", "titre": "Énergie thermique et températures"}, "b3": {"docs": [{"n": "puissance et énergie étudiant 2022.pdf", "t": "Cours", "u": ""}, {"n": "exercices puisance énergie 2026.pdf (éolienne)", "t": "TD", "u": ""}], "formules": [["Puissance moyenne", "P = E / t", "W, J, s"], ["Travail d'une force", "W = F · d · cos α", "J"], ["Travail d'un couple", "W = T · θ", "J, N·m, rad"], ["Puissance électrique (continu)", "P = U · I", "W"], ["Puissance en translation", "P = F · v", "W"], ["Puissance en rotation", "P = T · Ω", "W"], ["Puissance hydraulique", "P = p · Qv", "Pa, m³/s"], ["Rendement", "η = Pu / Pa = Pu / (Pu + pertes)", ""], ["Rendement global", "η = η₁ × η₂ × η₃", ""], ["Puissance du vent", "P = ½ · ρ · S · v³", "W"]], "ordre": 3, "partie": "b", "points": ["Travail d'une force constante : W = F·d·cos α (moteur si W > 0, résistant si W \u003c 0).", "Travail du poids : W = m·g·h, indépendant du chemin suivi.", "Travail d'un couple : W = T·θ (θ en radians ; 1 tour = 2π rad).", "Électricité : P = U·I. Translation : P = F·v. Rotation : P = T·Ω. Hydraulique : P = p·Qv.", "Rendement η = Pu/Pa = Pu/(Pu + pertes), sans unité et toujours inférieur à 1.", "Rendements en cascade : η global = η₁ × η₂ × …", "Puissance du vent : ½·ρ·S·v³ ; la limite de Betz en récupère au plus 16/27."], "qcm": [{"b": 0, "c": ["64,5 N·m", "6,76 N·m", "405 N·m", "14,8 N·m"], "e": "Ω = 2π × 1480/60 ≈ 155 rad/s ; T = P/Ω ≈ 64,5 N·m.", "q": "Un moteur fournit 10 kW à 1480 tr/min. Son couple vaut environ :"}, {"b": 0, "c": ["Environ 9,9 kJ", "1,6 kJ", "1575 J", "99 kJ"], "e": "θ = 10,5 × 2π ≈ 66 rad ; W = 150 × 66 ≈ 9,9 kJ.", "q": "Un couple de 150 N·m agit pendant 10,5 tours. Énergie fournie :"}, {"b": 0, "c": ["Environ 434 W", "41,2 kW", "44 W", "4,3 kW"], "e": "W = 120 × 9,81 × 35 ≈ 41,2 kJ ; P = 41 200/95 ≈ 434 W.", "q": "Monter 120 kg de 35 m en 95 s (g = 9,81). Puissance :"}, {"b": 0, "c": ["80 %", "20 %", "125 %", "60 %"], "e": "Pu = 1600 W ; η = 1600/2000 = 0,8.", "q": "Un moteur absorbe 2 kW et présente 400 W de pertes. Son rendement :"}, {"b": 0, "c": ["Environ 68 %", "88 %", "265 %", "80 %"], "e": "η = 0,9 × 0,95 × 0,8 ≈ 0,684 : on multiplie, on n'additionne pas.", "q": "Trois étages de rendements 0,9 ; 0,95 et 0,8. Rendement global :"}, {"b": 0, "c": ["Au cube (v³)", "Linéairement (v)", "Au carré (v²)", "Elle n'en dépend pas"], "e": "Vent deux fois plus fort : puissance × 8.", "q": "La puissance d'une éolienne dépend de la vitesse du vent :"}, {"b": 0, "c": ["Ne dépend que de la différence d'altitude", "Dépend du chemin suivi", "Est toujours nul", "Dépend de la vitesse"], "e": "Le poids est une force conservative.", "q": "Le travail du poids entre deux points :"}, {"b": 0, "c": ["10 W", "12 W", "14,4 W", "2 W"], "e": "I = 12/(2 + 10) = 1 A ; P = R·I² = 10 W.", "q": "Générateur E = 12 V, r = 2 Ω alimentant R = 10 Ω. Puissance reçue par R :"}], "resume": "La puissance mesure la vitesse à laquelle une énergie est transférée : P = E/t. C'est le produit d'une grandeur d'effort (force, couple, tension, pression) par une grandeur de flux (vitesse, vitesse angulaire, intensité, débit). Le travail d'une force est l'énergie qu'elle transfère en déplaçant son point d'application. Le rendement compare la puissance utile à la puissance absorbée.", "titre": "Puissance, travail et rendement"}, "b4": {"docs": [{"n": "1.Les sources d'énergie 2026.pdf", "t": "Cours", "u": ""}, {"n": "Les sources d'énergie 2026.pdf (même fichier)", "t": "Cours", "u": ""}], "formules": [["Tonne équivalent pétrole", "1 tep = 11 600 kWh", ""], ["Exajoule", "1 EJ = 10¹⁸ J", ""], ["Durée des réserves", "R/P = réserves / production annuelle", "années"], ["Conversion", "1 kWh = 3,6 MJ", ""]], "ordre": 4, "partie": "b", "points": ["Énergie primaire : avant exploitation et acheminement. Énergie finale : au compteur du consommateur.", "1 tep = 11 600 kWh ; 1 Gtep = 11 600 TWh ; 1 EJ = 10¹⁸ J.", "D'après le cours : environ 604 EJ d'énergie primaire consommés dans le monde en 2022, dont environ 17 % sous forme d'électricité.", "Les réserves sont la partie des ressources exploitable aujourd'hui (technique et coût) : réserves ≤ ressources.", "R/P = réserves / production annuelle, en années.", "Renouvelables : solaire, éolien, hydraulique, biomasse, géothermie, énergies marines.", "Stockage : STEP (pompage gravitaire), batteries, air comprimé, volants d'inertie, hydrogène."], "qcm": [{"b": 0, "c": ["Finale", "Primaire", "Potentielle", "Brute"], "e": "L'énergie finale est celle qui est comptée au point de livraison.", "q": "L'énergie facturée au consommateur est l'énergie :"}, {"b": 0, "c": ["11 600 kWh", "1000 kWh", "3,6 MJ", "116 kWh"], "e": "tep = tonne équivalent pétrole.", "q": "1 tep vaut :"}, {"b": 0, "c": ["Le nombre d'années de réserves au rythme de production actuel", "Le rendement d'une centrale", "Le prix du baril", "La part des renouvelables"], "e": "R/P = réserves (t) / production (t/an).", "q": "Le rapport R/P donne :"}, {"b": 0, "c": ["Une partie des ressources", "Plus grandes que les ressources", "Égales aux ressources", "Sans rapport avec les ressources"], "e": "Elles ne comptent que ce qui est exploitable aujourd'hui.", "q": "Les réserves sont :"}, {"b": 0, "c": ["Potentielle de pesanteur (eau pompée en hauteur)", "Chimique", "Thermique", "Électrique dans des condensateurs"], "e": "Station de transfert d'énergie par pompage.", "q": "Une STEP stocke l'énergie sous forme :"}, {"b": 0, "c": ["L'uranium", "La biomasse", "La géothermie", "L'hydraulique"], "e": "L'uranium est une ressource minérale limitée.", "q": "Laquelle de ces sources n'est PAS renouvelable ?"}, {"b": 0, "c": ["10¹⁸ J", "10¹² J", "10⁹ J", "10¹⁵ J"], "e": "Exa = 10¹⁸ (péta = 10¹⁵, téra = 10¹²).", "q": "1 EJ (exajoule) vaut :"}], "resume": "On distingue l'énergie primaire (ressource brute : pétrole, uranium, soleil…) de l'énergie finale (livrée et facturée au consommateur, après les pertes de transport et de transformation). Les ressources fossiles sont limitées : le rapport réserves/production (R/P) donne le nombre d'années restantes au rythme actuel. Les renouvelables progressent mais posent la question du stockage.", "titre": "Sources d'énergie"}, "b5": {"docs": [{"n": "1.Panneau PHOTOVOLTAÏQUE 2025.pdf", "t": "Cours", "u": ""}], "formules": [["Puissance électrique", "P = U · I", "W"], ["Puissance lumineuse reçue", "P lum = E · S", "E en W/m², S en m²"], ["Rendement", "η = P élec / P lum", ""], ["Équivalent fioul", "V = énergie / PCI", "PCI fioul ≈ 10 kWh/L"]], "ordre": 5, "partie": "b", "points": ["D'après le cours : la Dordogne reçoit environ 1400 kWh/m²/an, soit l'équivalent de 140 L de fioul par m² et par an.", "Tension à vide Uco : sans charge. Courant de court-circuit Icc : bornes reliées. Dans ces deux cas, P = 0.", "La caractéristique I = f(U) présente un point de puissance maximale (MPP).", "La puissance reçue augmente avec l'éclairement et dépend de l'inclinaison du panneau.", "Rendement η = P électrique / (éclairement × surface), environ 15 à 20 % pour le silicium.", "Cellules en série : les tensions s'ajoutent. En parallèle : les courants s'ajoutent."], "qcm": [{"b": 0, "c": ["Sans charge branchée", "En court-circuit", "Au point de puissance maximale", "La nuit"], "e": "À vide, I = 0 et U = Uco.", "q": "La tension à vide d'un panneau se mesure :"}, {"b": 0, "c": ["Nulle", "Maximale", "Égale à Uco × Icc", "Négative"], "e": "U = 0, donc P = U·I = 0.", "q": "En court-circuit, la puissance fournie par le panneau est :"}, {"b": 0, "c": ["Environ 19 %", "53 %", "3 %", "30 %"], "e": "η = 300/1600 ≈ 0,19.", "q": "Panneau de 1,6 m², éclairement 1000 W/m², il fournit 300 W. Rendement :"}, {"b": 0, "c": ["Les tensions s'additionnent", "Les courants s'additionnent", "La tension est divisée par 2", "Rien ne change"], "e": "Série : même courant, tensions ajoutées.", "q": "Deux panneaux identiques en série :"}, {"b": 0, "c": ["1839", "1954", "1905", "1789"], "e": "Par Antoine Becquerel ; les premières cellules au silicium datent de 1954.", "q": "L'effet photovoltaïque a été mis en évidence en :"}, {"b": 0, "c": ["48 %", "6 %", "46 %", "90 %"], "e": "46 % d'infrarouges, 48 % de visible, 6 % d'ultraviolets.", "q": "La lumière visible représente environ quelle part du rayonnement solaire ?"}, {"b": 0, "c": ["140 L de fioul par m² et par an", "14 L", "1400 L", "14 000 L"], "e": "1400/10 = 140 L.", "q": "1400 kWh/m²/an avec un fioul de PCI 10 kWh/L, c'est l'équivalent de :"}], "resume": "Le rayonnement solaire est composé d'infrarouges (46 %), de lumière visible (48 %) et d'ultraviolets (6 %). Une cellule en silicium convertit directement la lumière en électricité : c'est l'effet photovoltaïque, mis en évidence en 1839 par Antoine Becquerel. Un panneau se caractérise par sa tension à vide, son courant de court-circuit et son point de puissance maximale ; son rendement compare la puissance électrique à la puissance lumineuse reçue.", "titre": "Le panneau photovoltaïque"}, "c1": {"docs": [{"n": "solide en mouvement étudiant 2023.pdf", "t": "Cours", "u": ""}, {"n": "Méca - 2024.pdf (translation et rotation)", "t": "TD", "u": ""}, {"n": "Bts2016polyeleve - Copie.pdf (trieuse de plumes)", "t": "TD", "u": ""}, {"n": "ds2022-2023.pdf (forces et mouvement)", "t": "DS", "u": ""}, {"n": "Devoir maison 2.pdf", "t": "DM", "u": ""}], "formules": [["Vitesse moyenne", "v = Δx / Δt", "m/s"], ["Accélération", "a = Δv / Δt", "m/s²"], ["MRUA : vitesse", "v = a · t + v₀", "m/s"], ["MRUA : position", "x = ½ · a · t² + v₀ · t + x₀", "m"], ["Poids", "P = m · g", "N"], ["PFD translation", "ΣF = m · a", "N"], ["PFD rotation", "ΣT = J · dΩ/dt", "N·m"], ["Vitesse linéaire et angulaire", "V = R · Ω", "m/s"]], "ordre": 1, "partie": "c", "points": ["Vitesse moyenne v = Δx/Δt (m/s) ; accélération a = Δv/Δt (m/s²).", "Mouvement rectiligne uniformément accéléré : v = a·t + v₀ et x = ½·a·t² + v₀·t + x₀.", "Une force est un vecteur : point d'application, direction, sens, intensité (N).", "Poids P = m·g, vertical vers le bas. Poussée d'Archimède : verticale vers le haut, égale au poids du fluide déplacé.", "Principe d'inertie : ΣF = 0 ⇔ repos ou mouvement rectiligne uniforme.", "PFD en translation : ΣF = m·a. En rotation : ΣT = J·dΩ/dt.", "Frottements secs, visqueux (fluides) ou de roulement : ils s'opposent au mouvement."], "qcm": [{"b": 0, "c": ["1 m/s", "10 m/s", "0,1 m/s", "5 m/s"], "e": "v = a·t = 0,1 × 10 = 1 m/s.", "q": "Un mobile part du repos avec a = 0,1 m/s². Sa vitesse après 10 s :"}, {"b": 0, "c": ["5 m", "10 m", "1 m", "50 m"], "e": "x = ½ × 0,1 × 10² = 5 m.", "q": "Même mobile : distance parcourue en 10 s :"}, {"b": 0, "c": ["Immobile ou en mouvement rectiligne uniforme", "Forcément immobile", "Forcément en accélération", "En chute libre"], "e": "C'est le principe d'inertie (1re loi de Newton).", "q": "Un solide sur lequel la somme des forces est nulle est :"}, {"b": 0, "c": ["ΣF = m · a", "ΣF = m · v", "P = m · g · h", "F = k · x"], "e": "La somme des forces extérieures égale la masse fois l'accélération.", "q": "Le PFD en translation s'écrit :"}, {"b": 0, "c": ["800 N", "80 N", "8 N", "8000 N"], "e": "P = m·g = 800 N.", "q": "Poids d'un skieur de 80 kg (g = 10 N/kg) :"}, {"b": 0, "c": ["Reste constante", "Augmente", "Diminue", "S'annule"], "e": "J·dΩ/dt = Tm − Tr = 0.", "q": "Un moteur entraîne une charge avec Tm = Tr. La vitesse de rotation :"}, {"b": 0, "c": ["Vers le haut", "Vers le bas", "Horizontalement", "Dans le sens du mouvement"], "e": "Elle s'oppose au poids du fluide déplacé.", "q": "La poussée d'Archimède est dirigée :"}, {"b": 0, "c": ["20 rad/s", "1,8 rad/s", "0,05 rad/s", "200 rad/s"], "e": "Ω = V/R = 6/0,3 = 20 rad/s.", "q": "Roue de rayon 0,3 m, vitesse linéaire 6 m/s. Ω vaut :"}], "resume": "La cinématique décrit le mouvement (trajectoire, vitesse, accélération) dans un référentiel ; la dynamique le relie à ses causes, les forces. Principe d'inertie : un solide soumis à des forces qui se compensent est immobile ou en mouvement rectiligne uniforme. Le principe fondamental de la dynamique relie la somme des forces à l'accélération, et en rotation la somme des couples à l'accélération angulaire.", "titre": "Solide en mouvement"}, "c2": {"docs": [{"n": "Choix d'un moteur électrique.pdf", "t": "Cours", "u": ""}, {"n": "DM Ascenseur.pdf", "t": "DM", "u": ""}, {"n": "DM AscenseurCorrection.pdf (corrigé)", "t": "DM", "u": ""}], "formules": [["Puissance mécanique", "P = C · Ω", "W, N·m, rad/s"], ["Couple et force", "C = F · R", "N·m"], ["Démarrage", "Cm = J · dΩ/dt + Cr", "N·m"], ["Levage", "P = m · g · v", "W"], ["Réducteur", "Ωs = k · Ωm ; Ps = η · Pm", ""], ["Poulies", "k = D₁ / D₂", ""], ["Engrenages", "k = Z₁ / Z₂", ""]], "ordre": 2, "partie": "c", "points": ["Ω = V/R ; C = F·R ; P = C·Ω.", "Vitesse constante : Cm = Cr. Démarrage : Cm = J·dΩ/dt + Cr.", "Charges types : couple constant (levage, convoyeur), linéaire (Cr = k·Ω), parabolique (Cr = k·Ω² : pompes, ventilateurs), hyperbolique (Cr = k/Ω : enrouleuses).", "Levage : P = m·g·v. Convoyage : P = F·v. Pompe : P = ρ·g·q·h/η.", "Réducteur de rapport k : Ωsortie = k·Ωmoteur, Psortie = η·Pmoteur.", "Poulies : k = D₁/D₂. Engrenages : k = Z₁/Z₂ (quand 1 entraîne 2).", "Quatre quadrants : moteur ou frein, dans les deux sens de rotation.", "Ascenseur : le contrepoids équilibre la cabine et réduit le couple demandé au moteur."], "qcm": [{"b": 0, "c": ["Environ 715 N", "73 N", "87,6 N", "2383 N"], "e": "Vitesse constante : T = m·g = 73 × 9,8 ≈ 715 N.", "q": "Treuil de rayon 0,3 m, charge de 73 kg montée à 1,2 m/s (g = 9,8). Force dans la corde :"}, {"b": 0, "c": ["Environ 215 N·m", "2,4 kN·m", "715 N·m", "22 N·m"], "e": "C = F·R = 715 × 0,3 ≈ 215 N·m.", "q": "Même treuil : couple moteur :"}, {"b": 0, "c": ["Environ 858 W", "257 W", "596 W", "8,6 kW"], "e": "P = F·v = 715 × 1,2 ≈ 858 W.", "q": "Même treuil : puissance mécanique :"}, {"b": 0, "c": ["Parabolique (Cr = k·Ω²)", "Constant", "Hyperbolique", "Nul"], "e": "Pompes et ventilateurs : couple proportionnel à Ω².", "q": "Une pompe centrifuge oppose un couple :"}, {"b": 0, "c": ["Cm = Cr", "Cm > Cr", "Cm \u003c Cr", "Cm = 0"], "e": "dΩ/dt = 0, donc Cm − Cr = 0.", "q": "En régime établi (vitesse constante) :"}, {"b": 0, "c": ["10 fois plus grand", "10 fois plus petit", "Identique", "Nul"], "e": "Même puissance, vitesse divisée par 10 : couple × 10.", "q": "Réducteur de rapport k = 1/10 (rendement 1). Le couple en sortie est :"}, {"b": 0, "c": ["1/3", "3", "30", "10"], "e": "La poulie réceptrice tourne 3 fois moins vite.", "q": "Poulie motrice D₁ = 10 cm, réceptrice D₂ = 30 cm. k = D₁/D₂ ="}, {"b": 0, "c": ["Réduire le couple et la puissance demandés au moteur", "Augmenter la vitesse maximale", "Freiner la cabine", "Mesurer la charge"], "e": "Le moteur n'a plus à soulever que la différence de masse.", "q": "Dans un ascenseur, le contrepoids sert à :"}], "resume": "Choisir un moteur, c'est vérifier qu'il fournit la puissance, le couple sur toute la plage de vitesse et les accélérations demandées par la charge, dans les bons quadrants de fonctionnement. Le PFD en rotation donne le couple moteur nécessaire. Un réducteur diminue la vitesse et multiplie le couple, au rendement près.", "titre": "Moteurs et charges"}, "d1": {"docs": [{"n": "COMBUSTION 2024 eleve.pdf", "t": "Cours", "u": ""}, {"n": "Enthalpie de combustion BTS.pdf (résumé + exercices)", "t": "Cours", "u": ""}, {"n": "DevoirCarburants.pdf (bioéthanol)", "t": "DM", "u": ""}], "formules": [["Quantité de matière", "n = m / M", "mol, g, g/mol"], ["Énergie libérée", "Q = n · |ΔcH°|", "kJ"], ["Enthalpie de réaction", "ΔrH° = Σ ΔfH°(produits) − Σ ΔfH°(réactifs)", "kJ/mol"], ["Groupe électrogène", "P élec = η · P combustible", "W"], ["Conversion", "1 kWh = 3,6 MJ", ""]], "ordre": 1, "partie": "d", "points": ["Triangle du feu : combustible + comburant + énergie d'activation.", "Combustion complète d'un hydrocarbure : CO₂ + H₂O. Exemple : CH₄ + 2 O₂ → CO₂ + 2 H₂O.", "ΔcH° \u003c 0 : réaction exothermique. L'enthalpie standard de formation d'un corps simple (O₂, H₂…) est nulle.", "Méthode : n = m/M, puis Q = n·|ΔcH°|, puis conversion (1 kWh = 3,6 MJ).", "PCS : vapeur d'eau condensée, chaleur récupérée. PCI : vapeur non condensée. PCI \u003c PCS.", "Le dihydrogène a un pouvoir calorifique massique très élevé (PCI ≈ 120 MJ/kg) car il est très léger.", "Sécurité : point d'éclair, toxicité, risque d'explosion ; ventilation et protections obligatoires."], "qcm": [{"b": 0, "c": ["Le dioxygène", "Le méthane", "Le dioxyde de carbone", "L'azote"], "e": "Le combustible brûle ; le comburant (O₂) permet la combustion.", "q": "Le comburant d'une combustion est généralement :"}, {"b": 0, "c": ["Négative (réaction exothermique)", "Positive", "Nulle", "De signe variable selon le combustible"], "e": "Le système cède de l'énergie au milieu extérieur.", "q": "Une enthalpie standard de combustion est :"}, {"b": 0, "c": ["CO₂ + H₂O", "CO + H₂", "C + H₂O", "CH₃OH"], "e": "CH₄ + 2 O₂ → CO₂ + 2 H₂O.", "q": "Produits de la combustion complète du méthane :"}, {"b": 0, "c": ["Environ 10 mol", "33,7 mol", "0,1 mol", "1 mol"], "e": "n = 580/58,1 ≈ 9,98 mol.", "q": "580 g de butane (M = 58,1 g/mol). Quantité de matière :"}, {"b": 0, "c": ["Environ 28,7 MJ", "287 kJ", "2,9 MJ", "288 MJ"], "e": "Q = 9,98 × 2877 ≈ 28 700 kJ.", "q": "Ces 10 mol brûlent (ΔcH° = −2877 kJ/mol). Énergie libérée :"}, {"b": 0, "c": ["Environ 14 kWh", "181 kWh", "50,3 kWh", "1,4 kWh"], "e": "50,3 / 3,6 ≈ 14 kWh.", "q": "50,3 MJ en kWh :"}, {"b": 0, "c": ["La chaleur de condensation de la vapeur d'eau n'est pas récupérée", "Le combustible est mal brûlé", "On mesure à plus haute pression", "Il manque du dioxygène"], "e": "Les fumées emportent l'eau sous forme de vapeur.", "q": "Le PCI est inférieur au PCS parce que :"}, {"b": 0, "c": ["Environ 3,2 kW", "51,6 kW", "12,9 kW", "0,25 kW"], "e": "P = 0,25 × 12,9 ≈ 3,2 kW.", "q": "Groupe électrogène : 12,9 kW de combustible, rendement 25 %. Puissance électrique :"}, {"b": 0, "c": ["0 kJ/mol", "249 kJ/mol", "−286 kJ/mol", "1 kJ/mol"], "e": "C'est un corps simple dans son état naturel.", "q": "Enthalpie standard de formation de O₂ gazeux :"}], "resume": "Une combustion est une réaction chimique exothermique entre un combustible et un comburant (en général le dioxygène de l'air), déclenchée par une énergie d'activation. L'enthalpie standard de combustion ΔcH° (en kJ/mol, négative) donne l'énergie libérée par la combustion complète d'une mole. Le pouvoir calorifique (PCS ou PCI) l'exprime par kilogramme ou par litre.", "titre": "Combustion et enthalpie"}, "d2": {"docs": [{"n": "3.electrochimie Etudiants+correction.pdf", "t": "Cours", "u": ""}, {"n": "Cours élève.pdf (piles et accumulateurs)", "t": "Cours", "u": ""}, {"n": "Exercice+correction accu Plomb.pdf", "t": "TD", "u": ""}, {"n": "comparatifs accu.pdf", "t": "Doc", "u": ""}, {"n": "comparatifs accu_e.pdf", "t": "Doc", "u": ""}, {"n": "exo chariot eleve.pdf (batteries de chariots)", "t": "TD", "u": ""}], "formules": [["Capacité", "Q = I · t", "A·h ou C"], ["Conversion", "1 A·h = 3600 C", ""], ["Énergie stockée", "W = U · Q", "Wh"], ["Énergie massique", "w = W / m", "Wh/kg"], ["Charge et électrons", "Q = n(e⁻) · F, F = 96 500 C/mol", "C"]], "ordre": 2, "partie": "d", "points": ["Oxydant : capte des électrons. Réducteur : cède des électrons.", "Pile zinc/cuivre : Zn → Zn²⁺ + 2 e⁻ (pôle −) ; Cu²⁺ + 2 e⁻ → Cu (pôle +).", "F.é.m. : tension à vide. Capacité Q = I·t en A·h (1 A·h = 3600 C). Énergie W = U·Q en Wh.", "Plomb : 2 V par élément (12 V = 6 éléments), forts courants, robuste, lourd, polluant, n'aime pas les décharges profondes.", "Ni-Cd (1,2 V) : effet mémoire, cadmium très polluant. Ni-MH (1,2 V) : peu d'effet mémoire, +40 % d'énergie massique.", "Lithium-ion : forte énergie massique, pas d'effet mémoire, coûteux, protection électronique obligatoire.", "Effet mémoire : perte de capacité si on recharge avant la décharge complète (surtout Ni-Cd)."], "qcm": [{"b": 0, "c": ["Cède des électrons", "Capte des électrons", "Cède des protons", "Ne réagit jamais"], "e": "Le réducteur s'oxyde en cédant des électrons.", "q": "Un réducteur est une espèce qui :"}, {"b": 0, "c": ["Le zinc", "Le cuivre", "L'électrolyte", "Le pont salin"], "e": "Le zinc s'oxyde et fournit les électrons au circuit extérieur.", "q": "Dans la pile zinc/cuivre, le pôle négatif est :"}, {"b": 0, "c": ["6 éléments de 2 V", "10 éléments de 1,2 V", "3 éléments de 4 V", "1 seul élément"], "e": "Chaque élément plomb-acide fournit 2 V.", "q": "Une batterie au plomb de 12 V comporte :"}, {"b": 0, "c": ["720 Wh", "5 Wh", "60 Wh", "72 Wh"], "e": "W = U·Q = 12 × 60 = 720 Wh.", "q": "Batterie 12 V – 60 A·h. Énergie stockée :"}, {"b": 0, "c": ["Ni-Cd", "Li-ion", "Plomb", "Pile alcaline"], "e": "C'est pour ça qu'on conseillait de vider les batteries Ni-Cd avant de recharger.", "q": "Quelle technologie souffre le plus de l'effet mémoire ?"}, {"b": 0, "c": ["Lithium-ion", "Plomb-acide", "Ni-Cd", "Ni-MH"], "e": "D'où son usage dans les téléphones et les véhicules électriques.", "q": "Quelle technologie offre la plus forte énergie massique ?"}, {"b": 0, "c": ["Ne se recharge pas", "Se recharge plusieurs fois", "N'a pas de f.é.m.", "Ne contient pas d'électrolyte"], "e": "Une pile est hors d'usage quand sa capacité est épuisée.", "q": "Une pile, contrairement à un accumulateur :"}, {"b": 0, "c": ["6 A·h", "1,5 A·h", "21 600 A·h", "0,67 A·h"], "e": "Q = I·t = 2 × 3 = 6 A·h (soit 21 600 C).", "q": "Un courant de 2 A pendant 3 h correspond à :"}, {"b": 0, "c": ["Sa tension à vide", "Sa tension en court-circuit", "Son courant maximal", "Sa capacité"], "e": "Elle dépend du couple oxydant/réducteur.", "q": "La f.é.m. d'une pile, c'est :"}], "resume": "Piles et accumulateurs transforment l'énergie chimique en énergie électrique grâce à une réaction d'oxydoréduction : le réducteur cède des électrons (oxydation, pôle −), l'oxydant les capte (réduction, pôle +). Une pile s'use ; un accumulateur se recharge de nombreuses fois. On les caractérise par leur f.é.m., leur capacité (A·h) et leur énergie massique (Wh/kg).", "titre": "Électrochimie, piles et accumulateurs"}, "d3": {"docs": [{"n": "la pile à hydrogene.pdf", "t": "Cours", "u": ""}, {"n": "Final2019-2020.pdf (la pile à combustible)", "t": "DS", "u": ""}], "formules": [["Réaction à l'anode", "H₂ → 2 H⁺ + 2 e⁻", ""], ["Réaction à la cathode", "O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O", ""], ["Bilan", "2 H₂ + O₂ → 2 H₂O", ""], ["Rendement", "η = P élec / (débit de H₂ × PCI)", ""]], "ordre": 3, "partie": "d", "points": ["Anode (pôle −) : H₂ → 2 H⁺ + 2 e⁻ (oxydation).", "Cathode (pôle +) : O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O (réduction).", "Bilan : 2 H₂ + O₂ → 2 H₂O + électricité + chaleur.", "Contrairement à un accumulateur, elle ne stocke pas l'énergie : elle fonctionne tant qu'on l'alimente.", "L'électrolyse est la réaction inverse : elle produit du H₂ à partir d'eau et d'électricité.", "Hydrogène « vert » : électrolyse avec de l'électricité renouvelable. Aujourd'hui il vient surtout du gaz naturel.", "Une cellule donne moins de 1 V : on empile les cellules en série (stack)."], "qcm": [{"b": 0, "c": ["Le dihydrogène", "Le dioxygène", "Le méthane", "L'eau"], "e": "H₂ à l'anode, O₂ (ou l'air) à la cathode.", "q": "Le combustible d'une pile à combustible est généralement :"}, {"b": 0, "c": ["L'eau", "Le CO₂", "Le CO", "Les oxydes d'azote"], "e": "2 H₂ + O₂ → 2 H₂O.", "q": "Le seul produit chimique rejeté par une pile à hydrogène est :"}, {"b": 0, "c": ["L'oxydation du dihydrogène", "La réduction du dioxygène", "L'électrolyse de l'eau", "La combustion du méthane"], "e": "H₂ → 2 H⁺ + 2 e⁻.", "q": "À l'anode d'une pile à combustible se produit :"}, {"b": 0, "c": ["Elle fonctionne tant qu'on l'alimente en réactifs", "Elle se recharge sur le secteur", "Elle ne produit pas de courant continu", "Elle stocke l'électricité"], "e": "C'est un convertisseur, pas un stockage.", "q": "Différence avec un accumulateur :"}, {"b": 0, "c": ["Empile des cellules en série", "Augmente la surface d'une cellule", "Chauffe l'eau produite", "Diminue la pression"], "e": "Une cellule seule donne moins de 1 V.", "q": "Pour augmenter la tension d'une pile à combustible, on :"}, {"b": 0, "c": ["Produire du dihydrogène avec de l'électricité", "Produire de l'électricité avec de l'eau", "Brûler l'hydrogène", "Stocker du CO₂"], "e": "C'est la réaction inverse de la pile à combustible.", "q": "L'électrolyse de l'eau permet de :"}, {"b": 0, "c": ["1839", "1959", "1901", "1997"], "e": "Il a été redécouvert pour les programmes spatiaux.", "q": "Le principe de la pile à combustible a été découvert en :"}], "resume": "Une pile à combustible produit de l'électricité, de la chaleur et de l'eau à partir de dihydrogène (à l'anode) et de dioxygène (à la cathode), alimentés en continu. Son principe a été découvert en 1839 ; elle a été développée pour les programmes spatiaux dans les années 1950-1960. Elle ne rejette que de l'eau, mais la production, le stockage et le transport de l'hydrogène restent des défis.", "titre": "La pile à combustible (hydrogène)"}, "e1": {"docs": [{"n": "capteurPT100.pdf", "t": "Cours", "u": ""}, {"n": "ANALYSE DU DOCUMENT PT100.pdf", "t": "TD", "u": ""}, {"n": "Beamex White Paper - Pt100 temperature sensor FRA.pdf", "t": "Doc", "u": ""}, {"n": "Pied à coulisse.pdf (capteur de position)", "t": "TP", "u": ""}], "formules": [["Résistance d'une Pt100", "R = R₀ (1 + α · θ)", "R₀ = 100 Ω, α = 3,85×10⁻³ °C⁻¹"], ["Température mesurée", "θ = (R / R₀ − 1) / α", "°C"], ["Tolérance classe B", "± (0,3 + 0,005 · |θ|)", "°C"]], "ordre": 1, "partie": "e", "points": ["Pt = platine ; 100 = résistance de 100 Ω à 0 °C.", "Platine : métal stable, résistant à la corrosion, relation R(θ) presque linéaire.", "Thermocouple : très hautes températures, robuste, bon marché, mais moins précis et demande une compensation de soudure froide.", "Liaison 2 fils : la résistance des fils fausse la mesure. 3 fils : compensation. 4 fils : la plus précise.", "Courant de mesure faible (environ 1 mA) pour limiter l'auto-échauffement.", "Classes de précision AA, A, B, C (classe B : ±(0,3 + 0,005·|θ|) °C).", "Un conditionneur transforme R en signal normalisé (4-20 mA ou 0-10 V)."], "qcm": [{"b": 0, "c": ["100 Ω à 0 °C", "100 °C au maximum", "Un courant de mesure de 100 mA", "100 mV à 0 °C"], "e": "Une Pt1000 vaut 1000 Ω à 0 °C.", "q": "Le « 100 » de Pt100 signifie :"}, {"b": 0, "c": ["138,5 Ω", "100 Ω", "385 Ω", "103,85 Ω"], "e": "R = 100 × (1 + 0,385) = 138,5 Ω.", "q": "Résistance d'une Pt100 à 100 °C (α = 3,85×10⁻³ °C⁻¹) :"}, {"b": 0, "c": ["50 °C", "19 °C", "119 °C", "25 °C"], "e": "θ = (1,1925 − 1)/0,00385 = 50 °C.", "q": "Une Pt100 mesure 119,25 Ω. La température vaut environ :"}, {"b": 0, "c": ["Un thermocouple", "Une Pt100", "Une thermistance CTN", "Un thermomètre à alcool"], "e": "Les thermocouples supportent des températures bien plus élevées.", "q": "Pour mesurer de très hautes températures, on préfère :"}, {"b": 0, "c": ["Pour éliminer l'erreur due à la résistance des fils", "Pour augmenter le courant", "Pour alimenter un afficheur", "Pour protéger de la foudre"], "e": "En 2 fils, la résistance des câbles s'ajoute à celle de la sonde.", "q": "Pourquoi utilise-t-on une liaison 3 ou 4 fils ?"}, {"b": 0, "c": ["Pour limiter l'auto-échauffement de la sonde", "Pour économiser la pile", "Pour augmenter α", "Pour éviter l'effet mémoire"], "e": "Un courant trop fort chauffe la sonde par effet Joule et fausse la mesure.", "q": "Pourquoi le courant de mesure est-il faible ?"}, {"b": 0, "c": ["Augmente", "Diminue", "Reste à 100 Ω", "S'annule"], "e": "Le platine a un coefficient de température positif.", "q": "Quand la température augmente, la résistance d'une Pt100 :"}], "resume": "Une sonde Pt100 est une sonde résistive en platine dont la résistance vaut 100 Ω à 0 °C et augmente avec la température : R ≈ R₀(1 + α·θ) avec α = 3,85×10⁻³ °C⁻¹. Elle est plus précise et plus stable qu'un thermocouple, mais moins adaptée aux très hautes températures. On la mesure en liaison 3 ou 4 fils pour éliminer la résistance des câbles.", "titre": "Capteurs de température (Pt100)"}}}</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P={}, C={}; let db=null, fresh=false, edit=false, cur=null, tab='fiche', hideF=false;
+const KEY='pa-bts-v1';
+let prog={best:{}};
+try{prog=JSON.parse(localStorage.getItem(KEY))||prog}catch(e){}
+const saveProg=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}};
+const toast=t=>{const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>el.hidden=true,4200)};
+const msg=t=>{const el=$('#msg');el.textContent=t||'';el.hidden=!t};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const parts=()=>Object.entries(P).map(([id,d])=>({id,...d})).sort((a,b)=>(a.ordre||0)-(b.ordre||0)||a.titre.localeCompare(b.titre));
+const chaps=pid=>Object.entries(C).map(([id,d])=>({id,...d})).filter(c=>!pid||c.partie===pid).sort((a,b)=>(a.ordre||0)-(b.ordre||0)||(a.titre||'').localeCompare(b.titre||''));
+const ordered=()=>parts().flatMap(p=>chaps(p.id)).concat(chaps().filter(c=>!P[c.partie]));
+const col=c=>(P[c.partie]&&P[c.partie].couleur)||'#1240e0';
+const pc=n=>n>=80?'good':n>=50?'mid':'bad';
+const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
+
+/* ---------- carte ---------- */
+let li=0;
+function leaf(c){
+ const b=prog.best[c.id];
+ return `<button class="lf" data-c="${esc(c.id)}" style="--c:${esc(col(c))};--i:${li++}"><span class="t">${esc(c.titre)}<span class="m">${(c.qcm||[]).length} questions · ${(c.docs||[]).length} docs${LABS[c.id]?' · <span class="lb">Labo</span>':''}</span></span>${b==null?'<span class="sc">—</span>':`<span class="sc ${pc(b)}">${b} %</span>`}</button>`;
+}
+function renderMap(){
+ const ps=parts(); const L=[],R=[]; li=0;
+ ps.forEach((p,i)=>(i%2?R:L).push(p));
+ const br=p=>`<div class="br"><button class="pn" data-p="${esc(p.id)}" style="background:${esc(p.couleur||'#1240e0')}">${esc(p.titre)}</button><div class="lv">${chaps(p.id).map(leaf).join('')||'<span class="m" style="color:var(--mute)">Aucun chapitre</span>'}</div></div>`;
+ $('#L').innerHTML=L.map(br).join(''); $('#R').innerHTML=R.map(br).join('');
+ const all=chaps(), nq=all.reduce((s,c)=>s+(c.qcm||[]).length,0), nd=all.reduce((s,c)=>s+(c.docs||[]).length,0);
+ $('#hubTxt').textContent=all.length?`${all.length} chapitres · ${nq} questions · ${nd} documents`:(fresh?'Aucun chapitre pour l\'instant':'Chargement des cours…');
+ filter(); requestAnimationFrame(wires);
+}
+function wires(){
+ const svg=$('#wires'), m=$('#map'); if(getComputedStyle(svg).display==='none')return;
+ const r0=m.getBoundingClientRect(), hub=$('#hub').getBoundingClientRect();
+ const cx=hub.left+hub.width/2-r0.left, cy=hub.top+hub.height/2-r0.top, rad=hub.width/2;
+ let d='';
+ const curve=(x1,y1,x2,y2,c,w)=>{const mx=(x1+x2)/2,p=`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;d+=`<path d="${p}" fill="none" stroke="${esc(c)}" stroke-width="${w}" stroke-linecap="round" opacity=".55"/><path class="fl" d="${p}" fill="none" stroke="${esc(c)}" stroke-width="${w+2.5}" stroke-linecap="round"/>`};
+ document.querySelectorAll('.br').forEach(br=>{
+  const pn=br.querySelector('.pn'), r=pn.getBoundingClientRect(), left=br.parentElement.id==='L', c=pn.style.background;
+  const py=r.top+r.height/2-r0.top, inner=left?r.right-r0.left:r.left-r0.left, outer=left?r.left-r0.left:r.right-r0.left;
+  curve(left?cx-rad:cx+rad,cy,inner,py,c,3.5);
+  br.querySelectorAll('.lf').forEach(lf=>{const q=lf.getBoundingClientRect();curve(outer,py,left?q.right-r0.left:q.left-r0.left,q.top+q.height/2-r0.top,c,2)});
+ });
+ svg.innerHTML=d;
+}
+const ro=new ResizeObserver(()=>wires()); ro.observe($('#map'));
+function filter(){
+ const t=$('#q').value.trim().toLowerCase();
+ document.querySelectorAll('.lf').forEach(el=>{
+  const c=C[el.dataset.c]; if(!c)return;
+  const hay=[c.titre,c.resume,...(c.points||[]),...(c.formules||[]).flat(),...(c.docs||[]).map(x=>x.n)].join(' ').toLowerCase();
+  const hit=!!t&&hay.includes(t); el.classList.toggle('dim',!!t&&!hit); el.classList.toggle('hit',hit);
+ });
+}
+$('#q').addEventListener('input',()=>{if(!$('#vMap').hidden)filter();else{location.hash='';setTimeout(filter,0)}});
+$('#map').addEventListener('pointermove',e=>{
+ const lf=e.target.closest('.lf'); if(!lf||e.pointerType!=='mouse')return;
+ const r=lf.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+ lf.style.setProperty('--ry',(x*16).toFixed(1)+'deg'); lf.style.setProperty('--rx',(-y*22).toFixed(1)+'deg');
+});
+$('#map').addEventListener('pointerout',e=>{const lf=e.target.closest('.lf');if(lf&&!lf.contains(e.relatedTarget)){lf.style.removeProperty('--rx');lf.style.removeProperty('--ry')}});
+$('#map').addEventListener('click',e=>{const lf=e.target.closest('.lf');if(lf){location.hash=lf.dataset.c;return}const pn=e.target.closest('.pn');if(pn&&edit)editPart(pn.dataset.p)});
+
+/* ---------- chapitre ---------- */
+function openChap(id){
+ const c=C[id]; if(!c){show('map');return}
+ cur=id; show('chap');
+ const p=P[c.partie]; $('#vChap').style.setProperty('--pc',col(c));
+ $('#cCrumb').textContent=p?p.titre:'Sans partie'; $('#cTitle').textContent=c.titre;
+ const list=ordered(), i=list.findIndex(x=>x.id===id), pv=list[i-1], nx=list[i+1];
+ $('#cPrev').hidden=!pv; $('#cNext').hidden=!nx;
+ if(pv){$('#cPrev').textContent='← '+pv.titre;$('#cPrev').dataset.c=pv.id}
+ if(nx){$('#cNext').textContent=nx.titre+' →';$('#cNext').dataset.c=nx.id}
+ $('#tLab').hidden=!LABS[id]; if(tab==='labo'&&!LABS[id])tab='fiche';
+ $('#cEdit').hidden=$('#cDel').hidden=!edit; $('#cDel').textContent='Supprimer'; delete $('#cDel').dataset.arm;
+ renderTab();
+}
+function renderTab(){
+ const c=C[cur]; if(!c)return; const b=$('#cBody'); stopLab();
+ document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===tab));
+ if(tab==='fiche'){
+  b.innerHTML=`<p class="res">${esc(c.resume||'Pas encore de résumé.')}</p><ul class="pts">${(c.points||[]).map((x,i)=>`<li style="--i:${i}">${esc(x)}</li>`).join('')}</ul>`;
+ }else if(tab==='labo'){
+  b.innerHTML='<div id="labEl"></div>'; labStop=LABS[cur]($('#labEl'))||null;
+ }else if(tab==='formules'){
+  const f=c.formules||[];
+  b.innerHTML=f.length?`<div class="tool"><button class="btn" id="fHide">${hideF?'Voir toutes les formules':'Mode cartes : teste-toi'}</button><span id="fCnt">${hideF?`Devine la formule, puis clique pour retourner la carte. 0 / ${f.length} retournées`:''}</span></div><div class="fgrid">${f.map((x,i)=>hideF?`<button class="fc flip" style="--i:${i}"><span class="in"><span class="face fr"><span class="n">${esc(x[0])}</span><small>Retourne la carte</small></span><span class="face bk"><span class="n">${esc(x[0])}</span><span class="f">${esc(x[1])}</span><span class="u">${esc(x[2]||'')}</span></span></span></button>`:`<button class="fc" style="--i:${i}"><div class="n">${esc(x[0])}</div><div class="f">${esc(x[1])}</div><div class="u">${esc(x[2]||'')}</div></button>`).join('')}</div>`:'<p>Aucune formule pour ce chapitre.</p>';
+ }else if(tab==='docs'){
+  const g={}; (c.docs||[]).forEach(d=>(g[d.t||'Doc']=g[d.t||'Doc']||[]).push(d));
+  const order=['Cours','TD','TP','DM','DS','Doc'], keys=Object.keys(g).sort((a,b)=>(order.indexOf(a)+99)%99-(order.indexOf(b)+99)%99);
+  const names={Cours:'Cours',TD:'TD et exercices',TP:'Travaux pratiques',DM:'Devoirs maison',DS:'Devoirs surveillés',Doc:'Documents et ressources'};
+  b.innerHTML=keys.length?`<p class="tool">Les fichiers PDF sont sur Pronote. Ajoute un lien en mode Modifier pour les ouvrir d'ici.</p>`+keys.map(k=>`<div class="dgrp"><h3>${esc(names[k]||k)}</h3><ul class="dl">${g[k].map(d=>{const u=safeUrl(d.u);return `<li><span class="tag">${esc(k)}</span>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(d.n)}</a>`:esc(d.n)}</li>`}).join('')}</ul></div>`).join(''):'<p>Aucun document pour ce chapitre.</p>';
+ }else{
+  const qs=c.qcm||[];
+  let h='';
+  if(edit) h+=`<div class="qedit">${qs.map((q,i)=>`<div><span>${i+1}. ${esc(q.q)}</span><button class="btn" data-qe="${i}">Modifier</button><button class="btn" data-qd="${i}">Supprimer</button></div>`).join('')}<button class="btn pri" data-qe="-1">+ Ajouter une question</button></div>`;
+  b.innerHTML=h+'<div id="qz"></div>';
+  if(qs.length) runQuiz($('#qz'),qs.map(q=>({...q,cid:cur})),{chap:cur});
+  else $('#qz').innerHTML='<p>Pas encore de question. Passe en mode Modifier pour en ajouter.</p>';
+ }
+}
+$('.tabs').addEventListener('click',e=>{const t=e.target.closest('button');if(t){tab=t.dataset.t;renderTab()}});
+$('#cBody').addEventListener('click',e=>{
+ if(e.target.closest('#fHide')){hideF=!hideF;renderTab();return}
+ const fc=e.target.closest('.flip'); if(fc){const was=fc.dataset.seen;fc.classList.toggle('show');if(!was){fc.dataset.seen=1;const all=document.querySelectorAll('.flip'),n=document.querySelectorAll('.flip[data-seen]').length;$('#fCnt').textContent=`Devine la formule, puis clique pour retourner la carte. ${n} / ${all.length} retournées`;addXP(2,fc);if(n===all.length){burst(innerWidth/2,innerHeight/3,90);toast('Toutes les cartes retournées : +10 XP bonus');addXP(10)}}return}
+ const qe=e.target.closest('[data-qe]'); if(qe){editQ(+qe.dataset.qe);return}
+ const qd=e.target.closest('[data-qd]'); if(qd){
+  if(qd.dataset.arm){const qs=(C[cur].qcm||[]).slice();qs.splice(+qd.dataset.qd,1);save('chapitres/'+cur,{qcm:qs},'Question supprimée')}
+  else{qd.dataset.arm=1;qd.textContent='Confirmer ?'}
+ }
+});
+$('#cBack').onclick=()=>location.hash='';
+$('#cPrev').onclick=e=>location.hash=e.currentTarget.dataset.c;
+$('#cNext').onclick=e=>location.hash=e.currentTarget.dataset.c;
+$('#cQuiz').onclick=()=>{tab='qcm';renderTab();$('#cBody').scrollIntoView({behavior:'smooth'})};
+
+/* ---------- QCM ---------- */
+function runQuiz(el,qs,opt){
+ let i=0, good=0, streak=0, best=0, xpWon=0; const wrong=[]; const res={};
+ const items=qs.map(q=>({...q,order:shuf(q.c.map((t,k)=>k).filter(k=>(q.c[k]||'').trim()))}));
+ const step=()=>{
+  if(i>=items.length)return end();
+  const q=items[i];
+  el.innerHTML=`<div class="quiz card"><div class="bar"><i style="width:${i/items.length*100}%"></i></div><div class="qtop"><div class="qn">Question ${i+1} / ${items.length}${opt.chap?'':' · '+esc((C[q.cid]||{}).titre||'')}</div><span class="stk${streak>=2?' on':''}">Série ×${streak}</span></div><div class="qq">${esc(q.q)}</div><div class="ch">${q.order.map(k=>`<button data-k="${k}">${esc(q.c[k])}</button>`).join('')}</div><div id="qf"></div></div>`;
+  el.querySelector('.ch').onclick=e=>{
+   const bt=e.target.closest('button'); if(!bt||bt.disabled)return;
+   const k=+bt.dataset.k, ok=k===q.b;
+   el.querySelectorAll('.ch button').forEach(x=>{x.disabled=true;if(+x.dataset.k===q.b)x.classList.add('ok')});
+   if(!ok){bt.classList.add('ko','shk');wrong.push(q);streak=0}
+   else{good++;streak++;best=Math.max(best,streak);const g=10+(streak>=3?5:0);xpWon+=g;addXP(g,bt);const r=bt.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,streak>=3?45:24)}
+   const sk=el.querySelector('.stk'); sk.textContent='Série ×'+streak; sk.classList.toggle('on',streak>=2);
+   const r=res[q.cid]=res[q.cid]||[0,0]; r[1]++; if(ok)r[0]++;
+   el.querySelector('#qf').innerHTML=`<div class="ex"><b style="color:var(${ok?'--ok':'--ko'})">${ok?'Bonne réponse':'Mauvaise réponse'}</b>${esc(q.e||'')}</div><div class="qa"><button class="btn pri" id="qNext">${i+1<items.length?'Question suivante':'Voir mon résultat'}</button></div>`;
+   const nb=el.querySelector('#qNext'); nb.focus({preventScroll:true}); nb.onclick=()=>{i++;step()};
+  };
+ };
+ const end=()=>{
+  const pct=Math.round(good/items.length*100);
+  if(pct===100&&!opt.retry){xpWon+=50;addXP(50)}
+  if(pct>=80)setTimeout(()=>{burst(innerWidth*.3,innerHeight*.4,110);burst(innerWidth*.7,innerHeight*.4,110)},150);
+  if(opt.chap&&!opt.retry){prog.best[opt.chap]=Math.max(prog.best[opt.chap]??0,pct);saveProg()}
+  const rows=opt.chap?'':`<h3>Par chapitre, du plus faible au plus fort</h3><div class="rows">${Object.entries(res).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([cid,[g,n]])=>{const p=Math.round(g/n*100),c=C[cid]||{};return `<div class="row"><span>${esc(c.titre||'?')}</span><span class="b"><i style="width:${p}%;background:${esc(col(c))}"></i></span><b>${p} %</b></div>`}).join('')}</div>`;
+  el.innerHTML=`<div class="quiz card"><div class="qn">Résultat</div><div class="score">${good} / ${items.length}</div><p class="qn">+${xpWon} XP gagnés · meilleure série ×${best}${pct===100?' · sans faute : +50 XP bonus':''}</p><p>${pct>=80?'Très bien, c\'est maîtrisé.':pct>=50?'Pas mal : relis la fiche et refais tes erreurs.':'À retravailler : relis la fiche et les formules, puis recommence.'}</p>${rows}${wrong.length?`<h3>À revoir</h3><ul class="errs">${wrong.map(q=>`<li>${esc(q.q)}<small>Réponse : ${esc(q.c[q.b])}. ${esc(q.e||'')}</small></li>`).join('')}</ul>`:''}<div class="qa"><button class="btn pri" id="qAgain">Recommencer</button>${wrong.length?'<button class="btn" id="qErr">Refaire mes erreurs</button>':''}${opt.chap?'':'<button class="btn" id="qNew">Nouveau contrôle</button>'}</div></div>`;
+  el.querySelector('#qAgain').onclick=()=>runQuiz(el,opt.chap?qs:shuf(qs),opt);
+  const qe=el.querySelector('#qErr'); if(qe)qe.onclick=()=>runQuiz(el,wrong,{...opt,retry:true});
+  const qn=el.querySelector('#qNew'); if(qn)qn.onclick=()=>{$('#exRun').hidden=true;$('#exPick').hidden=false};
+  if(opt.chap&&!opt.retry)renderMap();
+ };
+ step();
+}
+
+/* ---------- contrôle ---------- */
+function renderPick(){
+ const was=new Set([...document.querySelectorAll('#pick input:checked')].map(x=>x.value));
+ $('#pick').innerHTML=parts().map(p=>`<div class="pk" style="--c:${esc(p.couleur||'#1240e0')}"><h3>${esc(p.titre)}<button data-all="${esc(p.id)}">Tout</button></h3>${chaps(p.id).map(c=>`<label class="chip"><input type="checkbox" value="${esc(c.id)}" ${was.has(c.id)?'checked':''}>${esc(c.titre)} <span style="color:var(--mute);font-size:13px">(${(c.qcm||[]).length})</span></label>`).join('')}</div>`).join('');
+}
+$('#pick').addEventListener('click',e=>{const b=e.target.closest('[data-all]');if(!b)return;const box=b.closest('.pk').querySelectorAll('input');const on=[...box].some(x=>!x.checked);box.forEach(x=>x.checked=on)});
+$('#exAll').onclick=()=>{const box=document.querySelectorAll('#pick input');const on=[...box].some(x=>!x.checked);box.forEach(x=>x.checked=on)};
+$('#exWeak').onclick=()=>{let n=0;document.querySelectorAll('#pick input').forEach(x=>{const b=prog.best[x.value];x.checked=b==null||b<70;if(x.checked)n++});toast(n?`${n} chapitres non faits ou sous 70 % cochés`:'Bravo : tous tes chapitres sont au-dessus de 70 %')};
+$('#exGo').onclick=()=>{
+ const ids=[...document.querySelectorAll('#pick input:checked')].map(x=>x.value);
+ let qs=ids.flatMap(id=>(C[id]?.qcm||[]).map(q=>({...q,cid:id})));
+ if(!qs.length){toast('Coche au moins un chapitre qui a des questions');return}
+ const n=+$('#exN').value; qs=shuf(qs); if(n)qs=qs.slice(0,n);
+ $('#exPick').hidden=true; const el=$('#exRun'); el.hidden=false; runQuiz(el,qs,{});
+ el.scrollIntoView({behavior:'smooth'});
+};
+
+/* ---------- navigation ---------- */
+function show(v){
+ if(v!=='chap')stopLab();
+ $('#vMap').hidden=v!=='map'; $('#vChap').hidden=v!=='chap'; $('#vExam').hidden=v!=='exam';
+ $('#nMap').setAttribute('aria-current',v!=='exam'); $('#nExam').setAttribute('aria-current',v==='exam');
+ if(v==='map')requestAnimationFrame(wires);
+ if(v==='exam'&&$('#exRun').hidden)renderPick();
+}
+function route(){
+ const h=decodeURIComponent(location.hash.slice(1));
+ if(h==='controle')show('exam');
+ else if(h&&C[h]){if(cur!==h)tab='fiche';openChap(h);window.scrollTo(0,0)}
+ else if(h&&!fresh){/* attend les données */}
+ else{cur=null;show('map')}
+}
+addEventListener('hashchange',route);
+$('#nMap').onclick=()=>{location.hash='';route()};
+$('#nExam').onclick=()=>{location.hash='controle';$('#exRun').hidden=true;$('#exPick').hidden=false;route()};
+$('#nEdit').onclick=()=>{
+ if(!db){toast('La modification demande d\'être connecté à claude.ai');return}
+ edit=!edit; $('#nEdit').setAttribute('aria-pressed',edit); $('#adds').hidden=!edit;
+ toast(edit?'Mode modification : clique sur une partie pour la renommer, ou ouvre un chapitre':'Mode modification désactivé');
+ if(cur&&!$('#vChap').hidden)openChap(cur);
+};
+
+/* ---------- édition ---------- */
+const ov=$('#ov'), box=$('#box');
+const close=()=>{ov.hidden=true;box.innerHTML=''};
+ov.addEventListener('click',e=>{if(e.target===ov)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
+function modal(h,onSave){
+ box.innerHTML=h+`<div class="acts"><button class="btn" id="mX">Annuler</button><button class="btn pri" id="mOk">Enregistrer</button></div>`;
+ ov.hidden=false; box.querySelector('input,textarea')?.focus();
+ $('#mX').onclick=close; $('#mOk').onclick=onSave;
+}
+async function save(path,data,ok,isNew){
+ if(!db){toast('Non connecté : impossible d\'enregistrer');return false}
+ if(!fresh){toast('Les données ne sont pas encore à jour, réessaie dans un instant');return false}
+ try{await (isNew?db.doc(path).set(data):db.doc(path).update(data)); toast(ok); return true}
+ catch(e){toast('Enregistrement refusé : il faut le rôle Contributeur ou Éditeur sur cette page.');return false}
+}
+const lines=t=>t.split('\n').map(x=>x.trim()).filter(Boolean);
+function editChap(id){
+ const c=id?C[id]:{titre:'',partie:parts()[0]?.id,ordre:chaps().length+1,resume:'',points:[],formules:[],docs:[],qcm:[]};
+ modal(`<h2>${id?'Modifier le chapitre':'Nouveau chapitre'}</h2>
+ <label for="eT">Titre</label><input id="eT" value="${esc(c.titre)}">
+ <label for="eP">Partie</label><select id="eP">${parts().map(p=>`<option value="${esc(p.id)}" ${p.id===c.partie?'selected':''}>${esc(p.titre)}</option>`).join('')}</select>
+ <label for="eO">Ordre dans la partie</label><input id="eO" type="number" value="${esc(c.ordre||1)}">
+ <label for="eR">Résumé</label><textarea id="eR">${esc(c.resume)}</textarea>
+ <label for="eK">Points clés <small>(un par ligne)</small></label><textarea id="eK">${esc((c.points||[]).join('\n'))}</textarea>
+ <label for="eF">Formules <small>(une par ligne : Nom | formule | unités)</small></label><textarea id="eF">${esc((c.formules||[]).map(f=>f.join(' | ')).join('\n'))}</textarea>
+ <label for="eD">Documents <small>(un par ligne : Type | Nom | lien https facultatif — types : Cours, TD, TP, DM, DS, Doc)</small></label><textarea id="eD">${esc((c.docs||[]).map(d=>[d.t,d.n,d.u].filter(Boolean).join(' | ')).join('\n'))}</textarea>`,
+ async()=>{
+  const t=$('#eT').value.trim(); if(!t){toast('Donne un titre au chapitre');return}
+  if(!parts().length){toast('Crée d\'abord une partie');return}
+  const data={titre:t,partie:$('#eP').value,ordre:+$('#eO').value||1,resume:$('#eR').value.trim(),points:lines($('#eK').value),
+   formules:lines($('#eF').value).map(l=>{const a=l.split('|').map(x=>x.trim());return [a[0]||'',a[1]||'',a[2]||'']}),
+   docs:lines($('#eD').value).map(l=>{const a=l.split('|').map(x=>x.trim());return a.length===1?{t:'Doc',n:a[0],u:''}:{t:a[0]||'Doc',n:a[1]||'',u:a[2]||''}})};
+  const nid=id||('c'+Date.now().toString(36));
+  if(!id)data.qcm=[];
+  if(await save('chapitres/'+nid,data,id?'Chapitre enregistré':'Chapitre créé',!id)){close();if(!id)location.hash=nid}
+ });
+}
+function editQ(i){
+ const qs=C[cur].qcm||[], q=i>=0?qs[i]:{q:'',c:['','','',''],b:0,e:''};
+ const c=[...q.c,'','','',''].slice(0,Math.max(4,q.c.length));
+ modal(`<h2>${i>=0?'Modifier la question':'Nouvelle question'}</h2>
+ <label for="qQ">Question</label><textarea id="qQ" style="min-height:70px">${esc(q.q)}</textarea>
+ <label>Réponses <small>(coche la bonne ; laisse vide les réponses inutiles)</small></label>
+ ${c.map((t,k)=>`<div class="opt"><input type="radio" name="qB" value="${k}" ${k===q.b?'checked':''} aria-label="Bonne réponse ${k+1}"><input id="qC${k}" value="${esc(t)}" placeholder="Réponse ${k+1}"></div>`).join('')}
+ <label for="qE">Explication de la correction</label><textarea id="qE" style="min-height:70px">${esc(q.e)}</textarea>`,
+ async()=>{
+  const nq={q:$('#qQ').value.trim(),c:c.map((_,k)=>$('#qC'+k).value.trim()),b:+(box.querySelector('input[name=qB]:checked')||{value:0}).value,e:$('#qE').value.trim()};
+  if(!nq.q||!nq.c[nq.b]||nq.c.filter(Boolean).length<2){toast('Il faut une question, au moins 2 réponses et une bonne réponse cochée non vide');return}
+  const all=qs.slice(); if(i>=0)all[i]=nq;else all.push(nq);
+  if(await save('chapitres/'+cur,{qcm:all},i>=0?'Question modifiée':'Question ajoutée'))close();
+ });
+}
+function editPart(id){
+ const p=id?P[id]:{titre:'',couleur:'#0b7f99',ordre:parts().length+1};
+ const n=id?chaps(id).length:0;
+ modal(`<h2>${id?'Modifier la partie':'Nouvelle partie'}</h2>
+ <label for="pT">Nom</label><input id="pT" value="${esc(p.titre)}">
+ <label for="pC">Couleur</label><input id="pC" type="color" value="${esc(p.couleur||'#1240e0')}" style="width:80px;height:44px">
+ <label for="pO">Ordre</label><input id="pO" type="number" value="${esc(p.ordre||1)}">
+ ${id?`<p style="color:var(--mute);font-size:14px">${n?`Cette partie contient ${n} chapitre(s) : déplace-les avant de pouvoir la supprimer.`:'Partie vide.'}</p>${n?'':'<button class="btn" id="pDel">Supprimer cette partie</button>'}`:''}`,
+ async()=>{
+  const t=$('#pT').value.trim(); if(!t){toast('Donne un nom à la partie');return}
+  if(await save('parties/'+(id||'p'+Date.now().toString(36)),{titre:t,couleur:$('#pC').value,ordre:+$('#pO').value||1},id?'Partie enregistrée':'Partie créée',!id))close();
+ });
+ const d=$('#pDel'); if(d)d.onclick=async()=>{if(!d.dataset.arm){d.dataset.arm=1;d.textContent='Confirmer la suppression';return}try{await db.doc('parties/'+id).delete();toast('Partie supprimée');close()}catch(e){toast('Suppression refusée')}};
+}
+$('#addP').onclick=()=>editPart(null);
+$('#addC').onclick=()=>editChap(null);
+$('#cEdit').onclick=()=>editChap(cur);
+$('#cDel').onclick=async e=>{
+ const b=e.currentTarget; if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Confirmer la suppression';return}
+ try{await db.doc('chapitres/'+cur).delete();toast('Chapitre supprimé');location.hash=''}catch(err){toast('Suppression refusée : rôle Contributeur ou Éditeur nécessaire')}
+};
+
+/* ---------- XP, confettis, oscilloscope ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lvlOf=x=>Math.floor(Math.sqrt(x/40))+1;
+function drawXP(up){
+ const x=prog.xp||0,L=lvlOf(x),a=40*(L-1)**2,b=40*L**2;
+ $('#lvl').textContent='Niv. '+L; $('#xpb').style.width=((x-a)/(b-a)*100)+'%'; $('#xpt').textContent=x+' XP';
+ if(up){const e=$('#lvl');e.classList.remove('up');void e.offsetWidth;e.classList.add('up')}
+}
+function addXP(n,el){
+ const L0=lvlOf(prog.xp||0); prog.xp=(prog.xp||0)+n; saveProg(); const L1=lvlOf(prog.xp); drawXP(L1>L0);
+ if(L1>L0){toast(`Niveau ${L1} atteint !`);burst(innerWidth/2,90,140)}
+ if(el&&!RM){const r=el.getBoundingClientRect(),f=document.createElement('span');f.className='fly';f.textContent='+'+n+' XP';f.style.left=Math.max(8,r.right-90)+'px';f.style.top=(r.top-8)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1000)}
+}
+const fx=$('#fx'), fctx=fx.getContext('2d'); let bits=[], fxOn=false;
+const CC=['#1240e0','#ff6a1a','#ffd23f','#7a3fc4','#0b7f99','#c0262d','#35c47c'];
+function burst(x,y,n){
+ if(RM)return; const d=devicePixelRatio||1;
+ if(fx.width!==Math.round(innerWidth*d)||fx.height!==Math.round(innerHeight*d)){fx.width=Math.round(innerWidth*d);fx.height=Math.round(innerHeight*d)}
+ for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,s=3+Math.random()*8;bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-5,r:Math.random()*6,va:(Math.random()-.5)*.4,w:5+Math.random()*7,c:CC[k%CC.length],l:70+Math.random()*40})}
+ if(!fxOn){fxOn=true;requestAnimationFrame(fxStep)}
+}
+function fxStep(){
+ const d=devicePixelRatio||1; fctx.setTransform(d,0,0,d,0,0); fctx.clearRect(0,0,innerWidth,innerHeight);
+ bits=bits.filter(p=>--p.l>0&&p.y<innerHeight+30);
+ for(const p of bits){p.vy+=.28;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.va;fctx.save();fctx.translate(p.x,p.y);fctx.rotate(p.r);fctx.globalAlpha=Math.min(1,p.l/30);fctx.fillStyle=p.c;fctx.fillRect(-p.w/2,-p.w/4,p.w,p.w/2);fctx.restore()}
+ if(bits.length)requestAnimationFrame(fxStep);else{fxOn=false;fctx.clearRect(0,0,innerWidth,innerHeight)}
+}
+const osc=$('#osc');
+const waves=[[u=>Math.sin(u),.26,2.5,.7],[u=>Math.sign(Math.sin(u))*.8,.14,4,1.2],[u=>2/Math.PI*Math.asin(Math.sin(u)),.2,1.6,.45]];
+function oscDraw(t){
+ const d=devicePixelRatio||1,w=osc.clientWidth,h=osc.clientHeight; if(!w)return;
+ if(osc.width!==Math.round(w*d)||osc.height!==Math.round(h*d)){osc.width=Math.round(w*d);osc.height=Math.round(h*d)}
+ const c=osc.getContext('2d'); c.setTransform(d,0,0,d,0,0); c.clearRect(0,0,w,h); c.lineWidth=2;
+ waves.forEach(([f,a,k,s],i)=>{c.beginPath();for(let x=0;x<=w;x+=3){const y=h/2+f(x/w*Math.PI*2*k+t*s+i)*h*a;x?c.lineTo(x,y):c.moveTo(x,y)}c.strokeStyle=`rgba(255,255,255,${.13+i*.04})`;c.stroke()});
+}
+if(RM)oscDraw(0);else{const k=n=>{oscDraw(n/1000);requestAnimationFrame(k)};requestAnimationFrame(k)}
+
+/* ---------- labos ---------- */
+const probe=$('#probe'); const colr=v=>{probe.style.color=v;return getComputedStyle(probe).color};
+const PC=()=>col(C[cur]||{});
+const fmt=n=>(Math.round(n*100)/100).toLocaleString('fr-FR');
+const sl=(id,lab,min,max,st,v,u)=>`<label class="sl"><span>${lab}<b id="v_${id}"></b></span><input type="range" id="s_${id}" min="${min}" max="${max}" step="${st}" value="${v}" data-u="${u}"></label>`;
+const sv=id=>+$('#s_'+id).value;
+const slShow=el=>el.querySelectorAll('.sl input').forEach(i=>$('#v_'+i.id.slice(2)).textContent=fmt(+i.value)+' '+i.dataset.u);
+function fit(cv,h){const d=devicePixelRatio||1,w=cv.clientWidth||600;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}cv.style.height=h+'px';const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return x}
+function loop(f){let r,last=performance.now(),t=0;const k=n=>{const dt=Math.min(.05,Math.max(0,(n-last)/1000));last=n;t+=dt;f(t,dt);r=requestAnimationFrame(k)};r=requestAnimationFrame(k);return()=>cancelAnimationFrame(r)}
+let labStop=null; function stopLab(){if(labStop){labStop();labStop=null}}
+function arrow(x,a,b,c,d,col,w){const an=Math.atan2(d-b,c-a);x.strokeStyle=x.fillStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(a,b);x.lineTo(c-Math.cos(an)*8,d-Math.sin(an)*8);x.stroke();x.beginPath();x.moveTo(c,d);x.lineTo(c-14*Math.cos(an-.4),d-14*Math.sin(an-.4));x.lineTo(c-14*Math.cos(an+.4),d-14*Math.sin(an+.4));x.fill()}
+const lab=(intro,ctl)=>`<p class="lead2">${intro}</p><div class="lab"><canvas></canvas><div class="ctl">${ctl}</div></div>`;
+
+const LABS={
+a2:el=>{
+ el.innerHTML=lab('Règle la tension et la résistance. Les points jaunes sont les électrons : ils circulent à l\'opposé du courant conventionnel, et plus vite quand l\'intensité augmente. La résistance rougit avec la puissance dissipée par effet Joule.',
+  sl('U','Tension U',0,24,.5,12,'V')+sl('R','Résistance R',10,200,5,100,'Ω')+'<div class="ro"><div><small>Intensité I = U / R</small><b id="oI"></b></div><div><small>Puissance P = U · I</small><b id="oP"></b></div></div>');
+ slShow(el); el.addEventListener('input',()=>slShow(el));
+ const cv=el.querySelector('canvas'); let ph=0;
+ return loop((t,dt)=>{
+  const U=sv('U'),R=sv('R'),I=U/R,P=U*I;
+  $('#oI').textContent=I<1?fmt(I*1000)+' mA':fmt(I)+' A'; $('#oP').textContent=fmt(P)+' W';
+  const W=cv.clientWidth||600,H=Math.max(230,Math.min(330,W*.6)),x=fit(cv,H);
+  const ink=colr('var(--ink)'),mute=colr('var(--mute)'),zone=colr('var(--zone)');
+  const x0=56,y0=46,x1=W-56,y1=H-40,w=x1-x0,h=y1-y0,Lp=2*(w+h),by=(y0+y1)/2;
+  const pt=s=>{s=((s%Lp)+Lp)%Lp;if(s<w)return[x0+s,y0];s-=w;if(s<h)return[x1,y0+s];s-=h;if(s<w)return[x1-s,y1];s-=w;return[x0,y1-s]};
+  x.lineWidth=4;x.strokeStyle=mute;x.strokeRect(x0,y0,w,h);
+  ph-=I*95*dt; const n=Math.max(8,Math.round(Lp/28));
+  for(let k=0;k<n;k++){const [a,b]=pt(ph+k*Lp/n);x.beginPath();x.arc(a,b,4.5,0,7);x.fillStyle='#ffd23f';x.fill();x.lineWidth=1;x.strokeStyle='#8a6a00';x.stroke()}
+  x.fillStyle=zone;x.fillRect(x0-22,by-22,44,44);x.fillStyle=ink;x.fillRect(x0-20,by-12,40,5);x.fillRect(x0-11,by+8,22,5);
+  x.font='600 14px Inter,sans-serif';x.fillText('+',x0+24,by-6);x.fillText('−',x0+24,by+16);x.fillText(fmt(U)+' V',x0+38,by+5);
+  const heat=Math.min(1,P/20);x.fillStyle=zone;x.fillRect(x1-22,by-48,44,96);
+  if(!RM){x.shadowColor=`rgba(255,90,20,${heat})`;x.shadowBlur=34*heat}
+  x.fillStyle=`rgb(${Math.round(90+165*heat)},${Math.round(100-50*heat)},${Math.round(130-100*heat)})`;x.fillRect(x1-13,by-42,26,84);x.shadowBlur=0;
+  x.fillStyle=ink;x.textAlign='right';x.fillText(R+' Ω',x1-28,by+5);x.textAlign='left';
+  arrow(x,W/2-40,y0-20,W/2+40,y0-20,PC(),3);x.fillStyle=ink;x.fillText('I = '+(I<1?fmt(I*1000)+' mA':fmt(I)+' A'),W/2+50,y0-15);
+ });
+},
+a3:el=>{
+ el.innerHTML=lab('Construis un signal rectangulaire et regarde comment ses aires positive et négative donnent sa valeur moyenne, et comment la valeur efficace se place toujours au-dessus.',
+  sl('M','Niveau haut',0,100,5,100,'V')+sl('m','Niveau bas',-100,0,5,-50,'V')+sl('a','Rapport cyclique α',.1,.9,.05,.4,'')+'<div class="ro"><div><small>Valeur moyenne ⟨u⟩ = α·Uh + (1−α)·Ub</small><b id="oM"></b></div><div><small>Valeur efficace U = √(α·Uh² + (1−α)·Ub²)</small><b id="oE"></b></div><div><small>Facteur de crête · nature</small><b id="oF"></b></div></div>');
+ slShow(el); el.addEventListener('input',()=>slShow(el));
+ const cv=el.querySelector('canvas');
+ return loop(t=>{
+  const M=sv('M'),m=sv('m'),a=sv('a'),mo=a*M+(1-a)*m,E=Math.sqrt(a*M*M+(1-a)*m*m),Fc=Math.max(Math.abs(M),Math.abs(m))/(E||1);
+  $('#oM').textContent=fmt(mo)+' V';$('#oE').textContent=fmt(E)+' V';$('#oF').textContent=fmt(Fc)+' · '+(Math.abs(mo)<.5?'alternatif':'non alternatif');
+  const W=cv.clientWidth||600,H=Math.max(230,Math.min(320,W*.55)),x=fit(cv,H),ink=colr('var(--ink)'),mute=colr('var(--mute)'),pc=PC(),ko=colr('var(--ko)'),ok=colr('var(--ok)');
+  const X0=44,X1=W-70,ym=H/2,k=(H/2-26)/100,Y=v=>ym-v*k,P=(X1-X0)/2;
+  x.strokeStyle=mute;x.lineWidth=1;x.beginPath();x.moveTo(X0,ym);x.lineTo(X1+10,ym);x.moveTo(X0,14);x.lineTo(X0,H-14);x.stroke();
+  x.fillStyle=mute;x.font='13px Inter,sans-serif';x.fillText('0',X0-14,ym+4);x.fillText('t',X1+12,ym-6);
+  const rev=Math.min(1,(t*.3)%1.35);
+  for(let p=0;p<2;p++){const xa=X0+p*P,xb=xa+a*P,xc=xa+P;x.globalAlpha=.22;x.fillStyle=pc;x.fillRect(xa,Math.min(Y(M),ym),xb-xa,Math.abs(Y(M)-ym));x.fillStyle=ko;x.fillRect(xb,Math.min(Y(m),ym),xc-xb,Math.abs(Y(m)-ym));x.globalAlpha=1}
+  x.save();x.beginPath();x.rect(0,0,X0+rev*(X1-X0),H);x.clip();x.strokeStyle=pc;x.lineWidth=3;x.beginPath();
+  for(let p=0;p<2;p++){const xa=X0+p*P,xb=xa+a*P,xc=xa+P;p?x.lineTo(xa,Y(M)):x.moveTo(xa,Y(M));x.lineTo(xb,Y(M));x.lineTo(xb,Y(m));x.lineTo(xc,Y(m));x.lineTo(xc,Y(M))}
+  x.stroke();x.restore();
+  const hx=X0+rev*(X1-X0),hp=((hx-X0)%P)/P;x.beginPath();x.arc(hx,Y(hp<a?M:m),6,0,7);x.fillStyle=pc;x.fill();
+  x.setLineDash([7,6]);x.lineWidth=2;
+  [[mo,pc,'⟨u⟩'],[E,ok,'U']].forEach(([v,c,l])=>{x.strokeStyle=c;x.beginPath();x.moveTo(X0,Y(v));x.lineTo(X1,Y(v));x.stroke();x.fillStyle=c;x.font='600 14px Inter,sans-serif';x.fillText(l,X1+6,Y(v)+5)});
+  x.setLineDash([]);
+ });
+},
+a4:el=>{
+ let each=true;
+ el.innerHTML=lab('Ajoute des harmoniques une par une : la somme des sinusoïdes se rapproche du signal carré. Le spectre en bas montre l\'amplitude de chaque raie, 4E/(nπ), uniquement pour les rangs impairs.',
+  sl('N','Nombre d\'harmoniques',1,15,1,3,'')+'<div class="seg"><button id="bEach" aria-pressed="true">Voir chaque harmonique</button></div><div class="ro"><div><small>Rangs utilisés (E = 4 V)</small><b id="oR"></b></div><div><small>Amplitude du fondamental 4E/π</small><b>5,09 V</b></div><div><small>Amplitude de la dernière raie</small><b id="oL"></b></div></div>');
+ slShow(el); el.addEventListener('input',()=>slShow(el));
+ $('#bEach').onclick=e=>{each=!each;e.currentTarget.setAttribute('aria-pressed',each)};
+ const cv=el.querySelector('canvas'),hs=new Array(30).fill(0),E=4;
+ return loop((t,dt)=>{
+  const N=sv('N'),nl=2*N-1;$('#oR').textContent='1, 3, 5 … '+nl;$('#oL').textContent=fmt(4*E/(nl*Math.PI))+' V (rang '+nl+')';
+  const W=cv.clientWidth||600,H=Math.max(300,Math.min(380,W*.7)),x=fit(cv,H),ink=colr('var(--ink)'),mute=colr('var(--mute)'),pc=PC();
+  const X0=36,X1=W-16,SH=H*.58,ym=SH/2+8,k=(SH/2-12)/(E*1.25),ph=RM?0:t*1.1,U=px=>(px-X0)/(X1-X0)*4*Math.PI+ph;
+  x.strokeStyle=mute;x.lineWidth=1;x.beginPath();x.moveTo(X0,ym);x.lineTo(X1,ym);x.stroke();
+  x.setLineDash([5,5]);x.beginPath();for(let px=X0;px<=X1;px+=2){const y=ym-Math.sign(Math.sin(U(px)))*E*k;px===X0?x.moveTo(px,y):x.lineTo(px,y)}x.stroke();x.setLineDash([]);
+  if(each)for(let j=1;j<=N;j++){const n=2*j-1,A=4*E/(n*Math.PI);x.beginPath();for(let px=X0;px<=X1;px+=2){const y=ym-A*Math.sin(n*U(px))*k;px===X0?x.moveTo(px,y):x.lineTo(px,y)}x.strokeStyle=`hsla(${(j*47)%360},75%,55%,.55)`;x.lineWidth=1.5;x.stroke()}
+  x.beginPath();for(let px=X0;px<=X1;px+=1.5){let s=0;for(let j=1;j<=N;j++){const n=2*j-1;s+=4*E/(n*Math.PI)*Math.sin(n*U(px))}const y=ym-s*k;px===X0?x.moveTo(px,y):x.lineTo(px,y)}x.strokeStyle=pc;x.lineWidth=3;x.stroke();
+  const base=H-26,BH=H-SH-50,step=(X1-X0-20)/29;
+  x.strokeStyle=mute;x.beginPath();x.moveTo(X0,base);x.lineTo(X1,base);x.stroke();x.font='12px Inter,sans-serif';x.fillStyle=mute;
+  for(let n=1;n<=29;n++){const tgt=(n%2&&n<=nl)?BH/n:0;hs[n]+=(tgt-hs[n])*Math.min(1,dt*8);const bx=X0+10+(n-1)*step;if(hs[n]>.5){x.fillStyle=pc;x.fillRect(bx-Math.max(2,step*.3),base-hs[n],Math.max(4,step*.6),hs[n])}if(n%2&&(n<10||n%4===1)){x.fillStyle=mute;x.textAlign='center';x.fillText(n===1?'f':n+'f',bx,base+16)}}
+  x.textAlign='left';x.fillStyle=ink;x.font='600 13px Inter,sans-serif';x.fillText('Spectre d\'amplitude',X0,SH+22);
+ });
+},
+a5:el=>{
+ el.innerHTML=lab('Les vecteurs de Fresnel tournent à la vitesse ω ; leur projection dessine u(t) et i(t). Choisis un dipôle ou règle le déphasage φ pour voir le courant prendre du retard ou de l\'avance.',
+  '<div class="seg" id="pre"><button data-f="0">R</button><button data-f="90">L</button><button data-f="-90">C</button><button data-f="37">RL</button><button data-f="-45">RC</button></div>'+sl('f','Déphasage φ',-90,90,1,37,'°')+'<div class="ro"><div><small>Le courant est…</small><b id="oS"></b></div><div><small>cos φ (U = 230 V, I = 10 A)</small><b id="oC"></b></div><div><small>P = UI cos φ · Q = UI sin φ</small><b id="oP"></b></div></div>');
+ slShow(el); el.addEventListener('input',()=>slShow(el));
+ $('#pre').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#s_f').value=b.dataset.f;slShow(el)};
+ const cv=el.querySelector('canvas'); let fd=37;
+ return loop((t,dt)=>{
+  const f=sv('f');fd+=(f-fd)*Math.min(1,dt*6);const r=fd*Math.PI/180,c=Math.cos(f*Math.PI/180);
+  $('#oS').textContent=Math.abs(f)<1?'en phase':f>0?'en retard de '+f+'°':'en avance de '+(-f)+'°';
+  $('#oC').textContent=fmt(c);$('#oP').textContent=Math.round(2300*c)+' W · '+Math.round(2300*Math.sin(f*Math.PI/180))+' var';
+  document.querySelectorAll('#pre button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f===f));
+  const W=cv.clientWidth||600,H=Math.max(240,Math.min(320,W*.55)),x=fit(cv,H),ink=colr('var(--ink)'),mute=colr('var(--mute)'),pc=PC(),io='#ff6a1a';
+  const S=Math.min(H,W*.45),cx=S/2,cy=H/2,Ru=S/2-26,Ri=Ru*.62,th=RM?.8:t*1.3,xs=S+14,kk=.035;
+  x.strokeStyle=mute;x.lineWidth=1;x.beginPath();x.arc(cx,cy,Ru,0,7);x.moveTo(cx-Ru-8,cy);x.lineTo(W-8,cy);x.moveTo(cx,cy-Ru-8);x.lineTo(cx,cy+Ru+8);x.stroke();
+  const ux=cx+Ru*Math.cos(th),uy=cy-Ru*Math.sin(th),ix=cx+Ri*Math.cos(th-r),iy=cy-Ri*Math.sin(th-r);
+  x.beginPath();x.arc(cx,cy,30,-th,-(th-r),r<0);x.strokeStyle=ink;x.stroke();
+  x.setLineDash([4,5]);x.strokeStyle=mute;x.beginPath();x.moveTo(ux,uy);x.lineTo(xs,uy);x.moveTo(ix,iy);x.lineTo(xs,iy);x.stroke();x.setLineDash([]);
+  arrow(x,cx,cy,ux,uy,pc,3.5);arrow(x,cx,cy,ix,iy,io,3.5);
+  [[Ru,0,pc,'u(t)'],[Ri,r,io,'i(t)']].forEach(([A,p,col,l])=>{x.beginPath();for(let px=xs;px<=W-10;px+=2){const y=cy-A*Math.sin(th-p-(px-xs)*kk);px===xs?x.moveTo(px,y):x.lineTo(px,y)}x.strokeStyle=col;x.lineWidth=2.5;x.stroke();x.fillStyle=col;x.font='600 14px Inter,sans-serif';x.fillText(l,W-44,cy-A-6+(l==='i(t)'?0:0))});
+  x.fillStyle=ink;x.font='600 14px Inter,sans-serif';x.fillText('U',ux+8,uy-6);x.fillStyle=io;x.fillText('I',ix+8,iy-6);x.fillStyle=ink;x.fillText('φ = '+Math.round(fd)+'°',cx+34,cy-34);
+ });
+},
+b1:el=>{
+ el.innerHTML=lab('Un wagonnet de 65 kg parcourt les montagnes russes du cours (A 20 m, B 10 m, C 15 m, D 5 m, E 18 m). Sans frottement, l\'énergie mécanique reste constante ; avec frottements, une partie part en chaleur et le wagonnet finit par s\'arrêter.',
+  sl('v','Vitesse au départ en A',0,12,.5,3,'m/s')+sl('mu','Frottements μ',0,.06,.005,0,'')+'<button class="btn pri" id="bGo">Relancer le wagonnet</button><div class="ro"><div><small>Vitesse</small><b id="oV"></b></div></div><div class="rows" id="eb"></div>');
+ slShow(el);
+ const g=9.81,ms=65,Hn=[20,10,15,5,18],h=s=>{const i=Math.min(3,Math.max(0,Math.floor(s/25))),f=Math.min(1,Math.max(0,(s-25*i)/25));return Hn[i]+(Hn[i+1]-Hn[i])*(1-Math.cos(Math.PI*f))/2},dh=s=>(h(s+.05)-h(s-.05))/.1;
+ let s,dir,heat,E0;const reset=()=>{s=0.01;dir=1;heat=0;const v=sv('v');E0=ms*g*h(0)+.5*ms*v*v};reset();
+ el.addEventListener('input',()=>{slShow(el);reset()});$('#bGo').onclick=reset;
+ const cv=el.querySelector('canvas');
+ const bar=(l,v,c)=>`<div class="row"><span>${l}</span><span class="b"><i style="width:${Math.max(0,Math.min(100,v/E0*100))}%;background:${c}"></i></span><b>${fmt(v/1000)} kJ</b></div>`;
+ return loop((t,dt)=>{
+  let v=0;for(let q=0;q<4;q++){const Ep=ms*g*h(s);let Ec=E0-heat-Ep;if(Ec<=0){const sl_=dh(s);dir=sl_>0?-1:sl_<0?1:dir;Ec=0}v=Math.sqrt(2*Ec/ms);const ds=Math.max(v,.15)*dt/4,sl_=dh(s);s+=dir*ds/Math.sqrt(1+sl_*sl_);heat=Math.min(E0-ms*g*h(s),heat+sv('mu')*ms*g*ds*(v>.05?1:0));if(s>100){s=100;dir=-1}if(s<0){s=0;dir=1}}
+  const Ep=ms*g*h(s),Ec=Math.max(0,E0-heat-Ep);
+  $('#oV').textContent=fmt(Math.sqrt(2*Ec/ms)*3.6)+' km/h';
+  $('#eb').innerHTML=bar('Énergie potentielle',Ep,'#1240e0')+bar('Énergie cinétique',Ec,'#ff6a1a')+bar('Chaleur (frottements)',heat,'#c0262d')+bar('Énergie mécanique',Ep+Ec,'#7a3fc4');
+  const W=cv.clientWidth||600,H=Math.max(230,Math.min(320,W*.55)),x=fit(cv,H),ink=colr('var(--ink)'),mute=colr('var(--mute)'),pc=PC();
+  const X=q=>28+q/100*(W-56),Y=q=>H-34-q/22*(H-70);
+  x.beginPath();x.moveTo(X(0),H);for(let q=0;q<=100;q+=1)x.lineTo(X(q),Y(h(q)));x.lineTo(X(100),H);x.closePath();x.fillStyle=colr('var(--line)');x.globalAlpha=.45;x.fill();x.globalAlpha=1;
+  x.beginPath();for(let q=0;q<=100;q+=1)q?x.lineTo(X(q),Y(h(q))):x.moveTo(X(q),Y(h(q)));x.strokeStyle=ink;x.lineWidth=3;x.stroke();
+  x.font='600 13px Inter,sans-serif';x.fillStyle=mute;'ABCDE'.split('').forEach((L,i)=>{x.fillText(L+' '+Hn[i]+' m',Math.min(W-60,Math.max(4,X(i*25)-18)),Y(Hn[i])-16)});
+  const a=Math.atan(-dh(s)*(H-70)/22/((W-56)/100)),bx=X(s)+Math.sin(a)*12,byy=Y(h(s))-Math.cos(a)*12;
+  x.beginPath();x.arc(bx,byy,11,0,7);x.fillStyle=pc;x.fill();x.strokeStyle=ink;x.lineWidth=2;x.stroke();
+ });
+},
+c2:el=>{
+ let dir=1,pos=0,ang=0;
+ el.innerHTML=lab('Un treuil soulève une charge. Change la masse, la vitesse et le rayon du tambour : le couple et la vitesse de rotation du moteur changent, mais la puissance ne dépend que de la force et de la vitesse. En descente, le moteur retient la charge : il fonctionne en frein.',
+  '<div class="seg" id="sens"><button data-d="1" aria-pressed="true">Montée</button><button data-d="-1" aria-pressed="false">Descente</button></div>'+sl('m','Masse de la charge',20,300,5,73,'kg')+sl('v','Vitesse de la charge',.2,2,.1,1.2,'m/s')+sl('r','Rayon du tambour',.1,.5,.02,.3,'m')+'<div class="ro"><div><small>Force dans le câble F = m·g</small><b id="oF"></b></div><div><small>Couple moteur C = F·R</small><b id="oC"></b></div><div><small>Vitesse Ω = v / R</small><b id="oW"></b></div><div><small>Puissance P = F·v</small><b id="oP"></b></div></div>');
+ slShow(el); el.addEventListener('input',()=>slShow(el));
+ $('#sens').onclick=e=>{const b=e.target.closest('button');if(!b)return;dir=+b.dataset.d;document.querySelectorAll('#sens button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+ const cv=el.querySelector('canvas');
+ return loop((t,dt)=>{
+  const m=sv('m'),v=sv('v'),r=sv('r'),F=m*9.81,C=F*r,W=v/r,P=dir*F*v;
+  $('#oF').textContent=Math.round(F)+' N';$('#oC').textContent=fmt(C)+' N·m';$('#oW').textContent=fmt(dir*W)+' rad/s · '+Math.round(dir*W*60/(2*Math.PI))+' tr/min';$('#oP').textContent=Math.round(P)+' W';
+  const Wd=cv.clientWidth||600,nar=Wd<560,H=nar?370:Math.max(260,Math.min(340,Wd*.6)),x=fit(cv,H),ink=colr('var(--ink)'),mute=colr('var(--mute)'),pc=PC(),zone=colr('var(--card)');
+  const R=26+r*110,cx=Math.max(R+104,Math.min(Wd*.42,240)),cy=40+R,top=cy+18,bot=nar?H-104:H-46,span=bot-top-40;
+  pos+=dir*v*dt*60; ang+=dir*W*dt*.6;
+  if(pos>span)pos=0; if(pos<0)pos=span;
+  x.fillStyle=mute;x.fillRect(16,14,Wd-32,8);x.fillRect(16,H-22,Wd-32,4);
+  x.fillStyle=zone;x.strokeStyle=ink;x.lineWidth=2;x.beginPath();x.roundRect(cx-R-90,cy-28,64,56,8);x.fill();x.stroke();
+  x.fillStyle=ink;x.font='700 22px "Space Grotesk",sans-serif';x.textAlign='center';x.fillText('M',cx-R-58,cy+8);
+  x.strokeStyle=mute;x.lineWidth=6;x.beginPath();x.moveTo(cx-R-26,cy);x.lineTo(cx,cy);x.stroke();
+  x.beginPath();x.arc(cx,cy,R,0,7);x.fillStyle=zone;x.fill();x.strokeStyle=pc;x.lineWidth=5;x.stroke();
+  for(let k=0;k<6;k++){const a=ang+k*Math.PI/3;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);x.strokeStyle=mute;x.lineWidth=2;x.stroke()}
+  x.beginPath();x.arc(cx,cy,6,0,7);x.fillStyle=ink;x.fill();
+  const ly=bot-pos,bw=30+Math.sqrt(m)*3.2,bh=24+Math.sqrt(m)*2.4;
+  x.strokeStyle=ink;x.lineWidth=2.5;x.beginPath();x.moveTo(cx+R,cy);x.lineTo(cx+R,ly-bh);x.stroke();
+  x.fillStyle=pc;x.beginPath();x.roundRect(cx+R-bw/2,ly-bh,bw,bh,6);x.fill();x.fillStyle='#fff';x.font='600 13px Inter,sans-serif';x.fillText(m+' kg',cx+R,ly-bh/2+5);
+  arrow(x,cx+R+bw/2+16,ly-bh/2,cx+R+bw/2+16,ly-bh/2-50,'#35c47c',3);arrow(x,cx+R-bw/2-16,ly-bh/2,cx+R-bw/2-16,ly-bh/2+50,'#ff6a1a',3);
+  x.font='600 13px Inter,sans-serif';x.textAlign='left';x.fillStyle='#35c47c';x.fillText('F',cx+R+bw/2+22,ly-bh/2-38);x.fillStyle='#ff6a1a';x.textAlign='right';x.fillText('P = mg',cx+R-bw/2-22,ly-bh/2+46);
+  x.textAlign='left';x.fillStyle=dir>0?'#35c47c':'#ff6a1a';x.font='600 15px "Space Grotesk",sans-serif';
+  const tx=nar?20:Math.min(cx+R+bw/2+60,Wd-220),ty=nar?H-78:48;x.fillText(dir>0?'Moteur : P > 0':'Frein : P < 0',tx,ty);
+  x.fillStyle=mute;x.font='13px Inter,sans-serif';x.fillText(dir>0?'Ω > 0 et C > 0 : quadrant 1':'Ω < 0 et C > 0 : quadrant 4',tx,ty+20);x.fillText(dir>0?'le moteur fournit l\'énergie':'le moteur retient la charge',tx,ty+38);
+ });
+},
+b5:el=>{
+ let found=false,lastE=-1,lastHit=0;
+ el.innerHTML=lab('Règle l\'éclairement, puis déplace le point de fonctionnement sur la caractéristique du panneau. Défi : trouve le point de puissance maximale (MPP) pour gagner de l\'XP.',
+  sl('E','Éclairement',100,1000,50,800,'W/m²')+sl('u','Tension de fonctionnement U',0,40,.2,20,'V')+'<div class="ro"><div><small>Courant I</small><b id="oI"></b></div><div><small>Puissance P = U · I</small><b id="oP"></b></div><div><small>Rendement η = P / (E·S), S = 1,7 m²</small><b id="oN"></b></div><div><small id="oM"></small></div></div>');
+ slShow(el); el.addEventListener('input',()=>slShow(el));
+ const a=1.9,Isc0=9,I0=Isc0/(Math.exp(37/a)-1),I=(u,E)=>Math.max(0,Isc0*E/1000-I0*(Math.exp(u/a)-1));
+ const cv=el.querySelector('canvas');
+ return loop(t=>{
+  const E=sv('E'),u=sv('u'),i=I(u,E),P=u*i,Uco=a*Math.log(Isc0*E/1000/I0+1);
+  let Pm=0,Um=0;for(let q=0;q<=Uco;q+=.05){const p=q*I(q,E);if(p>Pm){Pm=p;Um=q}}
+  if(E!==lastE){lastE=E;found=false}
+  if(!found&&Pm>0&&Math.abs(P-Pm)/Pm<.012&&performance.now()-lastHit>800){found=true;lastHit=performance.now();addXP(10,$('#oP'));const r=$('#oP').getBoundingClientRect();burst(r.left+60,r.top,70);toast('MPP trouvé : '+Math.round(Pm)+' W à '+fmt(Um)+' V')}
+  $('#oI').textContent=fmt(i)+' A';$('#oP').textContent=Math.round(P)+' W';$('#oN').textContent=fmt(P/(E*1.7)*100)+' %';
+  $('#oM').textContent=found?'MPP trouvé : Pmax = '+Math.round(Pm)+' W à '+fmt(Um)+' V. Change l\'éclairement pour un nouveau défi.':'Défi : cherche la tension qui donne la puissance maximale.';
+  const Wd=cv.clientWidth||600,H=Math.max(260,Math.min(340,Wd*.6)),x=fit(cv,H),ink=colr('var(--ink)'),mute=colr('var(--mute)'),pc='#5b7dff';
+  const S=Math.min(170,Wd*.28),sx=S/2,sy=58,sr=20+E/1000*10;
+  x.save();x.translate(sx,sy);x.rotate(RM?0:t*.3);x.strokeStyle='#ffd23f';x.lineWidth=3;for(let k=0;k<12;k++){x.rotate(Math.PI/6);x.beginPath();x.moveTo(sr+6,0);x.lineTo(sr+6+E/1000*22,0);x.stroke()}x.restore();
+  x.beginPath();x.arc(sx,sy,sr,0,7);x.fillStyle='#ffd23f';x.fill();
+  const py=sy+70,pw=S-30;x.save();x.translate(15,py);x.transform(1,0,-.35,1,0,0);x.fillStyle='#1a2f8a';x.fillRect(30,0,pw,H-py-60);x.strokeStyle='#5b7dff';x.lineWidth=1;
+  for(let gx=0;gx<=4;gx++){x.beginPath();x.moveTo(30+gx*pw/4,0);x.lineTo(30+gx*pw/4,H-py-60);x.stroke()}for(let gy=0;gy<=6;gy++){x.beginPath();x.moveTo(30,gy*(H-py-60)/6);x.lineTo(30+pw,gy*(H-py-60)/6);x.stroke()}
+  x.fillStyle=`rgba(255,255,255,${.08+.25*E/1000})`;x.fillRect(30,0,pw,(H-py-60)*.3);x.restore();
+  x.fillStyle=mute;x.font='13px Inter,sans-serif';x.textAlign='center';x.fillText(E+' W/m²',sx,H-24);x.textAlign='left';
+  const gx=S+44,gw=Wd-gx-50,gt=24,gb=H-40,X=q=>gx+q/40*gw,Yi=q=>gb-q/10*(gb-gt),Yp=q=>gb-q/320*(gb-gt);
+  x.strokeStyle=mute;x.lineWidth=1;x.beginPath();x.moveTo(gx,gt);x.lineTo(gx,gb);x.lineTo(gx+gw,gb);x.lineTo(gx+gw,gt);x.stroke();
+  x.fillStyle=pc;x.fillText('I (A)',gx+4,gt-6);x.fillStyle='#ff6a1a';x.textAlign='right';x.fillText('P (W)',gx+gw,gt-6);x.fillStyle=mute;x.fillText('U (V)',gx+gw,gb+18);x.textAlign='left';
+  x.beginPath();for(let q=0;q<=Uco;q+=.2)q?x.lineTo(X(q),Yi(I(q,E))):x.moveTo(X(q),Yi(I(q,E)));x.lineTo(X(Uco),Yi(0));x.strokeStyle=pc;x.lineWidth=3;x.stroke();
+  x.beginPath();for(let q=0;q<=Uco;q+=.2){const p=q*I(q,E);q?x.lineTo(X(q),Yp(p)):x.moveTo(X(q),Yp(p))}x.lineTo(X(Uco),Yp(0));x.strokeStyle='#ff6a1a';x.lineWidth=3;x.stroke();
+  if(found){x.setLineDash([5,5]);x.strokeStyle='#35c47c';x.beginPath();x.moveTo(X(Um),gt);x.lineTo(X(Um),gb);x.stroke();x.setLineDash([]);x.fillStyle='#35c47c';x.fillText('MPP',X(Um)+6,gt+14)}
+  x.setLineDash([3,4]);x.strokeStyle=mute;x.beginPath();x.moveTo(X(u),gb);x.lineTo(X(u),Math.min(Yi(i),Yp(P)));x.stroke();x.setLineDash([]);
+  [[Yi(i),pc],[Yp(P),'#ff6a1a']].forEach(([yy,c])=>{x.beginPath();x.arc(X(u),yy,7,0,7);x.fillStyle=c;x.fill();x.strokeStyle=ink;x.lineWidth=2;x.stroke()});
+  x.fillStyle=mute;x.fillText('Icc = '+fmt(Isc0*E/1000)+' A',gx+6,Yi(Isc0*E/1000)-8);x.textAlign='right';x.fillText('Uco = '+fmt(Uco)+' V',X(Uco)-8,gb-8);x.textAlign='left';
+ });
+},
+e1:el=>{
+ let T=null;
+ el.innerHTML=lab('Fais monter la température : la résistance de la sonde suit R = 100·(1 + 0,00385·θ). Puis relève le défi pour gagner de l\'XP.',
+  sl('t','Température θ',-50,300,1,20,'°C')+'<div class="ro"><div><small>Résistance de la Pt100</small><b id="oR"></b></div><div><small>En kelvins · tolérance classe B</small><b id="oK"></b></div></div><div class="ro"><div><small id="dQ"></small><div class="defi"><input id="dA" type="number" inputmode="decimal" aria-label="Ta réponse en °C" placeholder="°C"><button class="btn pri" id="dGo">Vérifier</button></div></div></div>');
+ slShow(el); el.addEventListener('input',e=>{if(e.target.type==='range')slShow(el)});
+ const newD=()=>{T=5*Math.round((Math.random()*290-40)/5);$('#dQ').textContent=`Défi : une Pt100 mesure ${fmt(100*(1+.00385*T))} Ω. Quelle température (à ±2 °C) ?`;$('#dA').value=''};newD();
+ const check=()=>{const v=parseFloat(String($('#dA').value).replace(',','.'));if(isNaN(v)){toast('Écris une température en °C');return}
+  if(Math.abs(v-T)<=2){toast('Bravo, c\'était '+T+' °C');addXP(15,$('#dGo'));const r=$('#dGo').getBoundingClientRect();burst(r.left+r.width/2,r.top,60);newD()}
+  else{toast('Pas tout à fait. Utilise θ = (R/100 − 1) / 0,00385');$('#dA').classList.remove('shk');void $('#dA').offsetWidth;$('#dA').style.animation='shake .4s';setTimeout(()=>$('#dA').style.animation='',400)}};
+ $('#dGo').onclick=check;$('#dA').onkeydown=e=>{if(e.key==='Enter')check()};
+ const cv=el.querySelector('canvas');let td=20;
+ return loop((t,dt)=>{
+  const th=sv('t');td+=(th-td)*Math.min(1,dt*5);const R=100*(1+.00385*td);
+  $('#oR').textContent=fmt(100*(1+.00385*th))+' Ω';$('#oK').textContent=fmt(th+273.15)+' K · ±'+fmt(.3+.005*Math.abs(th))+' °C';
+  const W=cv.clientWidth||600,H=Math.max(250,Math.min(330,W*.58)),x=fit(cv,H),ink=colr('var(--ink)'),mute=colr('var(--mute)'),pc=PC();
+  const tx=50,top=26,bot=H-64,Yt=v=>bot-(v+50)/350*(bot-top),fr=(td+50)/350,colT=`rgb(${Math.round(40+215*fr)},${Math.round(110-60*fr)},${Math.round(230-200*fr)})`;
+  x.fillStyle=colr('var(--card)');x.strokeStyle=ink;x.lineWidth=2;x.beginPath();x.roundRect(tx-11,top-8,22,bot-top+20,11);x.fill();x.stroke();x.beginPath();x.arc(tx,bot+26,22,0,7);x.fillStyle=colT;x.fill();x.stroke();
+  x.fillStyle=colT;x.fillRect(tx-6,Yt(td),12,bot+12-Yt(td));
+  x.font='12px Inter,sans-serif';x.fillStyle=mute;x.textAlign='right';for(let v=-50;v<=300;v+=50){x.fillText(v+'°',tx-16,Yt(v)+4);x.fillRect(tx-14,Yt(v),5,1)}x.textAlign='left';
+  const gx=Math.min(140,W*.3),gw=W-gx-20,Gx=v=>gx+(v+50)/350*gw,Gy=r=>bot+20-(r-75)/145*(bot-top+10);
+  x.strokeStyle=mute;x.lineWidth=1;x.beginPath();x.moveTo(gx,top);x.lineTo(gx,bot+20);x.lineTo(gx+gw,bot+20);x.stroke();
+  x.fillStyle=mute;x.fillText('R (Ω)',gx+6,top+4);x.fillText('θ (°C)',gx+gw-40,bot+38);
+  x.beginPath();x.moveTo(Gx(-50),Gy(100*(1-.00385*50)));x.lineTo(Gx(300),Gy(100*(1+.00385*300)));x.strokeStyle=pc;x.lineWidth=3;x.stroke();
+  const px=Gx(td),py=Gy(R);x.setLineDash([4,5]);x.strokeStyle=mute;x.lineWidth=1;x.beginPath();x.moveTo(px,py);x.lineTo(px,bot+20);x.moveTo(px,py);x.lineTo(gx,py);x.stroke();x.setLineDash([]);
+  x.beginPath();x.arc(px,py,8,0,7);x.fillStyle=pc;x.fill();x.fillStyle=ink;x.font='600 14px Inter,sans-serif';x.fillText(fmt(R)+' Ω',Math.min(px+12,W-80),py-10);
+ });
+}};
+
+/* ---------- fond : circuit imprimé ---------- */
+{
+ const bg=$('#bg'), off=document.createElement('canvas'); let tr=[], W=0, H=0, mx=-999, my=-999;
+ const G=32, PCOL=['#1240e0','#ff6a1a','#7a3fc4','#0b7f99','#c0262d'];
+ function build(){
+  const d=devicePixelRatio||1; W=innerWidth; H=innerHeight;
+  bg.width=off.width=Math.round(W*d); bg.height=off.height=Math.round(H*d);
+  const o=off.getContext('2d'); o.setTransform(d,0,0,d,0,0); o.clearRect(0,0,W,H);
+  const lc=colr('var(--line)'), n=Math.round(W*H/26000)+6, dirs=[[1,0],[0,1],[-1,0],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+  tr=[];
+  for(let k=0;k<n;k++){
+   let x=Math.floor(Math.random()*W/G)*G, y=Math.floor(Math.random()*H/G)*G, di=Math.floor(Math.random()*4);
+   const pts=[[x,y]], steps=4+Math.floor(Math.random()*9);
+   for(let s=0;s<steps;s++){
+    if(Math.random()<.35)di=(di%4<2?[4,5,6,7]:[0,1,2,3])[Math.floor(Math.random()*4)]%8;
+    const len=G*(1+Math.floor(Math.random()*3)); x+=dirs[di][0]*len; y+=dirs[di][1]*len; pts.push([x,y]);
+   }
+   let L=0; const seg=pts.slice(1).map((p,i)=>{const q=pts[i],l=Math.hypot(p[0]-q[0],p[1]-q[1]);L+=l;return l});
+   tr.push({pts,seg,L,c:PCOL[k%PCOL.length],sp:40+Math.random()*70,o:Math.random()*L});
+   o.strokeStyle=lc; o.lineWidth=2; o.lineJoin='round'; o.beginPath(); pts.forEach((p,i)=>i?o.lineTo(p[0],p[1]):o.moveTo(p[0],p[1])); o.stroke();
+   [pts[0],pts[pts.length-1]].forEach(p=>{o.beginPath();o.arc(p[0],p[1],4.5,0,7);o.fillStyle=lc;o.fill();o.beginPath();o.arc(p[0],p[1],2,0,7);o.fillStyle=colr('var(--bg)');o.fill()});
+  }
+ }
+ const at=(t,s)=>{let i=0;while(i<t.seg.length-1&&s>t.seg[i]){s-=t.seg[i];i++}const a=t.pts[i],b=t.pts[i+1],f=t.seg[i]?Math.min(1,s/t.seg[i]):0;return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]};
+ function frame(time){
+  const d=devicePixelRatio||1, c=bg.getContext('2d'); c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,bg.width,bg.height);
+  c.globalAlpha=.55; c.drawImage(off,0,0); c.globalAlpha=1; c.setTransform(d,0,0,d,0,0);
+  if(mx>-900){const g=c.createRadialGradient(mx,my,0,mx,my,220);g.addColorStop(0,'rgba(91,125,255,.16)');g.addColorStop(1,'rgba(91,125,255,0)');c.fillStyle=g;c.fillRect(mx-220,my-220,440,440)}
+  if(!RM)for(const t of tr){
+   const s=(t.o+time/1000*t.sp)%(t.L+120); if(s>t.L)continue;
+   const [x,y]=at(t,s), [x2,y2]=at(t,Math.max(0,s-26)), near=Math.hypot(x-mx,y-my)<220;
+   c.strokeStyle=t.c; c.globalAlpha=near?.95:.6; c.lineWidth=3; c.lineCap='round'; c.beginPath(); c.moveTo(x2,y2); c.lineTo(x,y); c.stroke();
+   c.beginPath(); c.arc(x,y,near?4.5:3.2,0,7); c.fillStyle=t.c; c.fill(); c.globalAlpha=1;
+  }
+  if(!RM)requestAnimationFrame(frame);
+ }
+ let rt; addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,200)});
+ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX;my=e.clientY}});
+ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>setTimeout(build,50));
+ new MutationObserver(()=>setTimeout(build,50)).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+ build(); requestAnimationFrame(frame);
+}
+
+/* ---------- données ---------- */
+function apply(store,snap){
+ const before=JSON.stringify([C[cur],P[C[cur]?.partie]]);
+ if(!snap.metadata||!snap.metadata.fromCache)fresh=true;
+ snap.docChanges?snap.docChanges().forEach(ch=>{if(ch.type==='removed')delete store[ch.doc.id];else store[ch.doc.id]=ch.doc.data()}):(Object.keys(store).forEach(k=>delete store[k]),snap.docs.forEach(d=>store[d.id]=d.data()));
+ clearTimeout(slow); msg('');
+ renderMap();
+ if(!$('#vExam').hidden&&$('#exRun').hidden)renderPick();
+ if(cur&&!$('#vChap').hidden){if(!C[cur])location.hash='';else if(JSON.stringify([C[cur],P[C[cur].partie]])!==before)openChap(cur)}
+ else route();
+}
+let slow=setTimeout(()=>msg('Le chargement est lent… vérifie ta connexion, les cours vont s\'afficher.'),10000);
+drawXP(); renderMap(); route();
+(async()=>{
+ const offline=async()=>{
+  try{const d=JSON.parse(document.getElementById('seed').textContent);if(Object.keys(C).length)return;clearTimeout(slow);
+   Object.assign(P,d.parties||{});Object.assign(C,d.chapitres||{});msg('');renderMap();route();
+   if(!$('#vExam').hidden&&$('#exRun').hidden)renderPick();}
+  catch(e){clearTimeout(slow);msg('Impossible de charger les cours pour le moment.')}
+ };
+ const early=setTimeout(()=>{if(!Object.keys(C).length)offline()},4000);
+ db=await (window.claude?.use?.('db')??null);
+ if(!db){clearTimeout(early);offline();return}
+ const err=()=>{if(!Object.keys(C).length)offline();else{clearTimeout(slow);msg('Connexion perdue : les modifications récentes peuvent manquer.')}};
+ db.collection('parties').onSnapshot(s=>apply(P,s),err);
+ db.collection('chapitres').onSnapshot(s=>apply(C,s),err);
+})();
+}
+</script>
+</body>
+</html>
