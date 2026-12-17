@@ -14,3 +14,7 @@ On peut aussi télécharger `index.html` et l'ouvrir dans un navigateur.
 3. Une fois validée et fusionnée, le site se met à jour tout seul en une à deux minutes.
 
 Une erreur dans une formule ou une question ? Ouvrez une *issue* dans l'onglet « Issues ».
+
+## Vérifier avant de publier
+
+Les scripts du dossier [`tests`](tests/README.md) contrôlent les questions, les labos, la sauvegarde, la mise en page et l'accessibilité.
