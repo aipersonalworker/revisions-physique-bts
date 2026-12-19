@@ -181,6 +181,12 @@ const check = (name, ok, detail) => { res.push(ok); console.log((ok ? 'OK   ' : 
     const exp = 7 * 10 + 5 * 5 + 50; // série ≥ 3 : +5 à partir de la 3e
     check('QCM parfait : bonus de 50 crédité et affiché', after - before === exp && /\+50 XP bonus/.test(txt) && txt.includes(`+${exp} XP gagnés`), `gain ${after - before}, attendu ${exp}`);
     check('Focus sur le titre du bilan', await p.evaluate(() => document.activeElement.textContent) === 'Résultat', '');
+    // Contrôle : « Refaire mes erreurs » puis « Recommencer ce contrôle » redonne un contrôle normal, avec bonus
+    const play = async (bad) => { for (let i = 0; await p.$('#exRun .qq'); i++) { const q = await p.$eval('#exRun .qq', e => e.textContent); await p.click(`#exRun [data-k="${i === 0 && bad ? (ans[q] + 1) % 4 : ans[q]}"]`); await p.click('#exRun #qNext') } };
+    await p.click('#nExam'); await p.check('#pick input[value="a1"]'); await p.selectOption('#exN', '0'); await p.click('#exGo');
+    await play(true); await p.click('#exRun #qErr'); await play(false); await p.click('#exRun #qAgain'); await play(false);
+    const t2 = await p.innerText('#exRun');
+    check('Contrôle recommencé après une reprise d\'erreurs : bonus et record', /\+50 XP bonus/.test(t2) && !/reprise d'erreurs/.test(t2), t2.split('\n').slice(0, 3).join(' | '));
     await ctx.close();
   }
 

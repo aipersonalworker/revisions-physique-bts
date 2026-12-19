@@ -550,7 +550,7 @@ function drawEnd(a,focus){
  }
  const again=opt.chap?(opt.retry?'Refaire tout le chapitre':'Recommencer'):'Recommencer ce contrôle';
  el.innerHTML=`<div class="quiz card"><h3 class="qn" tabindex="-1">Résultat</h3><div class="score">${a.good} / ${n}</div><p class="qn">+${a.xpWon} XP gagnés · meilleure série ×${a.best}${a.bonus?` · sans faute : +${a.bonus} XP bonus`:''}${opt.retry?' · reprise d\'erreurs : pas de bonus ni de record':''}</p><p>${a.pct>=80?'Très bien, c\'est maîtrisé.':a.pct>=50?'Pas mal : relis la fiche et refais tes erreurs.':'À retravailler : relis la fiche et les formules, puis recommence.'}</p>${rows}${wrong.length?`<h3>À revoir</h3><ul class="errs">${wrong.map(q=>`<li>${esc(q.q)}<small>Réponse : ${esc(q.c[q.b])}. ${esc(q.e||'')}</small></li>`).join('')}</ul>`:''}<div class="qa"><button class="btn pri" id="qAgain">${again}</button>${wrong.length?`<button class="btn" id="qErr">${opt.retry?'Refaire ces erreurs':'Refaire mes erreurs'}</button>`:''}${opt.chap?'':'<button class="btn" id="qNew">Nouveau contrôle</button>'}</div></div>`;
- el.querySelector('#qAgain').onclick=()=>{const n=opt.chap?startChap(opt.chap,el):startQuiz(el,drawExam(opt.ids,opt.n,opt.bal),opt,'exam');n.el.querySelector('.qq').focus()};
+ el.querySelector('#qAgain').onclick=()=>{const n=opt.chap?startChap(opt.chap,el):startQuiz(el,drawExam(opt.ids,opt.n,opt.bal),{...opt,retry:false},'exam');n.el.querySelector('.qq').focus()};
  const qe=el.querySelector('#qErr'); if(qe)qe.onclick=()=>{const n=startQuiz(el,wrong,{...opt,retry:true},a.key);n.el.querySelector('.qq').focus()};
  const qn=el.querySelector('#qNew'); if(qn)qn.onclick=()=>restart(a);
  if(focus)el.querySelector('h3.qn').focus({preventScroll:true});
