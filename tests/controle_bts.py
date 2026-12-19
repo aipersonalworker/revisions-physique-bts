@@ -89,7 +89,7 @@ def run(browser, index):
               sum(len(c["docs"]) for c in data.values()),
               p.locator(".lf .lb").count())
     check("T01", "Chapitres, questions, cartes, références, labos",
-          counts == (16, 130, 99, 64, 8), counts)
+          counts == (16, 130, 99, 67, 8), counts)
     valid = all(len(q["c"]) == len(set(q["c"])) == 4 and all(s.strip() for s in q["c"])
                 and 0 <= q["b"] < 4 and q["e"].strip() for q in items)
     check("T02", "Structure des questions et clés uniques", valid and len(answers) == len(items),
